@@ -23,7 +23,7 @@
         "src/docstring_parts.ts"
     ],
     "require": [
-        "ts-node/register"
+        "tsx/cjs"
     ],
     "sourceMap": true,
     "instrument": true,
