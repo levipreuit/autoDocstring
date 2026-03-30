@@ -48,7 +48,7 @@ export class AutoDocstring {
 
         const docstringFactory = new DocstringFactory(
             this.getTemplate(),
-            config.get("quoteStyle").toString(),
+            config.get<string>("quoteStyle") ?? "",
             config.get("startOnNewLine") === true,
             config.get("includeExtendedSummary") === true,
             config.get("includeName") === true,
@@ -72,10 +72,10 @@ export class AutoDocstring {
 
     private getTemplate(): string {
         const config = this.getConfig();
-        let customTemplatePath = config.get("customTemplatePath").toString();
+        let customTemplatePath = config.get<string>("customTemplatePath") ?? "";
 
         if (customTemplatePath === "") {
-            const docstringFormat = config.get("docstringFormat").toString();
+            const docstringFormat = config.get<string>("docstringFormat") ?? "";
             return getTemplate(docstringFormat);
         }
 

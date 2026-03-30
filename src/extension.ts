@@ -88,5 +88,5 @@ class AutoDocstringCompletionItem extends vs.CompletionItem {
 }
 
 function getQuoteStyle(): string {
-    return vs.workspace.getConfiguration(extensionID).get("quoteStyle").toString();
+    return vs.workspace.getConfiguration(extensionID).get<string>("quoteStyle") ?? '"""';
 }
