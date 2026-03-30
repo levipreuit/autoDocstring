@@ -3,7 +3,7 @@ import { runTests } from "@vscode/test-electron";
 
 async function main() {
     console.log("Running Integration tests");
-    const vscodeVersion = process.env.VSCODE_VERSION || "insiders";
+    const vscodeVersion = process.env.VSCODE_VERSION || "stable";
     console.log("Using vscode version:", vscodeVersion);
 
     try {
