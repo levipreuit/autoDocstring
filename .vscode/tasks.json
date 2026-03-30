@@ -1,25 +1,64 @@
 {
 	"version": "2.0.0",
 	"tasks": [
+		// ── Build ────────────────────────────────────────────────────────────
 		{
 			"type": "npm",
-			"script": "watch",
-			"problemMatcher": "$tsc-watch",
-			"isBackground": true,
-			"presentation": {
-				"reveal": "never"
-			},
-			"group": {
-				"kind": "build",
-				"isDefault": true
-			}
+			"script": "compile",
+			"label": "npm: compile",
+			"group": "build",
+			"problemMatcher": "$tsc",
+			"presentation": { "reveal": "silent" }
 		},
 		{
 			"type": "npm",
+			"script": "watch",
+			"label": "npm: watch",
+			"problemMatcher": "$tsc-watch",
+			"isBackground": true,
+			"presentation": { "reveal": "never" },
+			"group": { "kind": "build", "isDefault": true }
+		},
+		// ── Lint ─────────────────────────────────────────────────────────────
+		{
+			"type": "npm",
 			"script": "lint",
-			"problemMatcher": ["$eslint-stylish"],
 			"label": "npm: lint",
-			"detail": "eslint -c .eslintrc.js --ext .ts src/"
+			"problemMatcher": ["$eslint-stylish"],
+			"presentation": { "reveal": "silent" }
+		},
+		// ── Test ─────────────────────────────────────────────────────────────
+		{
+			"type": "npm",
+			"script": "unit_test",
+			"label": "npm: unit_test",
+			"problemMatcher": [],
+			"group": { "kind": "test", "isDefault": true },
+			"presentation": { "reveal": "always", "panel": "dedicated" }
+		},
+		{
+			"type": "npm",
+			"script": "prepare_integration_tests",
+			"label": "npm: prepare_integration_tests",
+			"problemMatcher": "$tsc",
+			"presentation": { "reveal": "silent" }
+		},
+		{
+			"type": "npm",
+			"script": "integration_test",
+			"label": "npm: integration_test",
+			"dependsOn": "npm: prepare_integration_tests",
+			"problemMatcher": [],
+			"group": "test",
+			"presentation": { "reveal": "always", "panel": "dedicated" }
+		},
+		// ── Package ──────────────────────────────────────────────────────────
+		{
+			"type": "npm",
+			"script": "package",
+			"label": "npm: package",
+			"problemMatcher": [],
+			"presentation": { "reveal": "always", "panel": "dedicated" }
 		}
 	]
 }

@@ -1,34 +1,84 @@
 {
-    "version": "0.2.0",
+	"version": "0.2.0",
 	"configurations": [
+		// ── Extension host ───────────────────────────────────────────────────
 		{
 			"name": "Run Extension",
 			"type": "extensionHost",
 			"request": "launch",
-			"runtimeExecutable": "${execPath}",
 			"args": [
 				"--extensionDevelopmentPath=${workspaceFolder}",
-				"--trace-deprecation"
+				"--disable-extensions"
 			],
-			"outFiles": [
-				"${workspaceFolder}/out/**/*.js"
-			],
+			"outFiles": ["${workspaceFolder}/out/**/*.js"],
+			"sourceMaps": true,
+			"smartStep": true,
 			"preLaunchTask": "npm: compile"
 		},
 		{
-			"name": "Extension Tests",
+			"name": "Run Extension (watch)",
 			"type": "extensionHost",
 			"request": "launch",
-			"runtimeExecutable": "${execPath}",
 			"args": [
 				"--extensionDevelopmentPath=${workspaceFolder}",
-				"--extensionTestsPath=${workspaceFolder}/out/test",
-				"--trace-deprecation"
+				"--disable-extensions"
 			],
-			"outFiles": [
-				"${workspaceFolder}/out/test/**/*.js"
+			"outFiles": ["${workspaceFolder}/out/**/*.js"],
+			"sourceMaps": true,
+			"smartStep": true,
+			"preLaunchTask": "npm: watch"
+		},
+		// ── Integration tests (runs inside extension host) ───────────────────
+		{
+			"name": "Integration Tests",
+			"type": "extensionHost",
+			"request": "launch",
+			"args": [
+				"--extensionDevelopmentPath=${workspaceFolder}",
+				"--extensionTestsPath=${workspaceFolder}/out/test/integration/index",
+				"--disable-extensions"
 			],
-			"preLaunchTask": "npm: compile"
+			"outFiles": ["${workspaceFolder}/out/**/*.js"],
+			"sourceMaps": true,
+			"smartStep": true,
+			"preLaunchTask": "npm: prepare_integration_tests"
+		},
+		// ── Unit tests (plain Node, no extension host needed) ────────────────
+		{
+			"name": "Debug Unit Tests",
+			"type": "node",
+			"request": "launch",
+			"program": "${workspaceFolder}/node_modules/.bin/mocha",
+			"args": [
+				"--require", "ts-node/register",
+				"--timeout", "10000",
+				"src/test/**/*.spec.ts"
+			],
+			"cwd": "${workspaceFolder}",
+			"sourceMaps": true,
+			"smartStep": true,
+			"internalConsoleOptions": "openOnSessionStart",
+			"env": {
+				"TS_NODE_PROJECT": "${workspaceFolder}/tsconfig.json"
+			}
+		},
+		{
+			"name": "Debug Current Test File",
+			"type": "node",
+			"request": "launch",
+			"program": "${workspaceFolder}/node_modules/.bin/mocha",
+			"args": [
+				"--require", "ts-node/register",
+				"--timeout", "10000",
+				"${file}"
+			],
+			"cwd": "${workspaceFolder}",
+			"sourceMaps": true,
+			"smartStep": true,
+			"internalConsoleOptions": "openOnSessionStart",
+			"env": {
+				"TS_NODE_PROJECT": "${workspaceFolder}/tsconfig.json"
+			}
 		}
 	]
 }
