@@ -1,0 +1,34 @@
+{
+    "extends": "@istanbuljs/nyc-config-typescript",
+    "all": true,
+    "reporter": [
+        "text",
+        "lcov",
+        "text-summary"
+    ],
+    "extension": [
+        ".ts"
+    ],
+    "include": [
+        "src/**/*.ts"
+    ],
+    "exclude": [
+        "src/test/**/*.ts",
+        ".vscode-test/**/*",
+        "src/extension.ts",
+        "src/generate_docstring.ts",
+        "src/logger.ts",
+        "src/telemetry.ts",
+        "src/constants.ts",
+        "src/docstring_parts.ts"
+    ],
+    "require": [
+        "ts-node/register"
+    ],
+    "sourceMap": true,
+    "instrument": true,
+    "branches": 94,
+    "lines": 95,
+    "functions": 91,
+    "statements": 95
+}

@@ -9,3 +9,6 @@ test_*
 *.psd
 todo
 autodocstring-*.vsix
+
+coverage/**
+.nyc_output/**
