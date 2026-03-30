@@ -152,7 +152,10 @@
         "unit_test": "mocha -r ts-node/register \"src/test/**/*.spec.ts\"",
         "prepare_integration_tests": "npm run copy_python_test_files && npm run compile",
         "integration_test": "node out/test/run_integration_tests.js",
-        "integration_test:docker": "sudo docker compose -f docker-compose.test.yml run -T --rm --build integration-test"
+        "integration_test:docker": "sudo docker compose -f docker-compose.test.yml run -T --rm --build integration-test",
+        "prepackage": "npm run lint && npm run unit_test",
+        "package": "vsce package",
+        "package:test": "VSCODE_VERSION=stable npm run integration_test"
     },
     "devDependencies": {
         "@types/chai": "^4.3.0",
@@ -164,6 +167,7 @@
         "@typescript-eslint/eslint-plugin": "^5.12.0",
         "@typescript-eslint/parser": "^5.12.0",
         "@vscode/test-electron": "^2.1.2",
+        "@vscode/vsce": "^3.0.0",
         "chai": "^4.3.6",
         "copyfiles": "^2.4.1",
         "eslint": "^8.9.0",
