@@ -1,0 +1,34 @@
+FROM node:24-bookworm-slim
+
+# VS Code / Electron runtime dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    xvfb \
+    xauth \
+    dbus \
+    libgbm1 \
+    libnss3 \
+    libatk1.0-0 \
+    libatk-bridge2.0-0 \
+    libcups2 \
+    libdrm2 \
+    libgtk-3-0 \
+    libxcomposite1 \
+    libxdamage1 \
+    libxfixes3 \
+    libxkbcommon0 \
+    libxrandr2 \
+    libxtst6 \
+    libasound2 \
+    libx11-xcb1 \
+    libxcb-dri3-0 \
+    libxshmfence1 \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace
+
+COPY docker/test-entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+# Source and node_modules are bind-mounted at runtime.
+ENTRYPOINT ["/entrypoint.sh"]

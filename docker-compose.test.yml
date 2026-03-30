@@ -1,0 +1,15 @@
+services:
+  integration-test:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    volumes:
+      # Source code and node_modules bind-mounted from the host
+      - .:/workspace
+      # Cache the VS Code download across runs (~180 MB)
+      - vscode-test-cache:/workspace/.vscode-test
+    environment:
+      - VSCODE_VERSION=${VSCODE_VERSION:-stable}
+
+volumes:
+  vscode-test-cache:

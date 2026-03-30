@@ -14,7 +14,13 @@ async function main() {
             version: vscodeVersion,
             extensionDevelopmentPath,
             extensionTestsPath,
-            launchArgs: ["--disable-extensions"],
+            launchArgs: [
+                "--disable-extensions",
+                "--no-sandbox",
+                "--disable-gpu",
+                "--disable-dev-shm-usage",
+            ],
+            timeout: 120_000,
         });
     } catch (err) {
         console.error("Failed to run tests");
