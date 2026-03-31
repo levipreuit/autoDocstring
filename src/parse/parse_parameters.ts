@@ -27,7 +27,7 @@ export function parseParameters(
 
 function parseDecorators(parameters: string[]): Decorator[] {
     const decorators: Decorator[] = [];
-    const pattern = /^@(\w+)/;
+    const pattern = /^@([\p{L}\p{N}_]+)/u;
 
     for (const param of parameters) {
         const match = param.trim().match(pattern);
@@ -47,7 +47,7 @@ function parseDecorators(parameters: string[]): Decorator[] {
 function parseArguments(parameters: string[]): Argument[] {
     const args: Argument[] = [];
     const excludedArgs = ["self", "cls"];
-    const pattern = /^(\w+)/;
+    const pattern = /^([\p{L}\p{N}_]+)/u;
 
     for (const param of parameters) {
         const match = param.trim().match(pattern);
@@ -67,7 +67,7 @@ function parseArguments(parameters: string[]): Argument[] {
 
 function parseKeywordArguments(parameters: string[]): KeywordArgument[] {
     const kwargs: KeywordArgument[] = [];
-    const pattern = /^(\w+)(?:\s*:[^=]+)?\s*=\s*(.+)/;
+    const pattern = /^([\p{L}\p{N}_]+)(?:\s*:[^=]+)?\s*=\s*(.+)/u;
 
     for (const param of parameters) {
         const match = param.trim().match(pattern);

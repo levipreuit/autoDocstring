@@ -107,7 +107,7 @@ function guessTypeFromName(parameter: string): string {
 }
 
 function hasTypeHint(parameter: string): boolean {
-    const pattern = /^\w+\s*:/;
+    const pattern = /^[\p{L}\p{N}_]+\s*:/u;
     return pattern.test(parameter);
 }
 

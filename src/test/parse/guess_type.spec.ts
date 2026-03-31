@@ -84,6 +84,16 @@ describe("guessType()", () => {
         });
     });
 
+    context("when the parameter has a Unicode name", () => {
+        it("should detect a type hint on a Unicode param name", () => {
+            expect(guessType("résumé: str")).to.equal("str");
+        });
+
+        it("should detect a type hint on a single Unicode character name", () => {
+            expect(guessType("λ: int")).to.equal("int");
+        });
+    });
+
     context("when the parameter is a kwarg", () => {
         it("should guess int type from default value", () => {
             const parameter = "kwarg=1";

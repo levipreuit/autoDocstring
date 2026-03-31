@@ -80,6 +80,23 @@ describe("parseParameters()", () => {
         ]);
     });
 
+    describe("Unicode parameter names (PEP 3131)", () => {
+        it("should parse Unicode argument names", () => {
+            const result = parseParameters(["résumé: str", "λ: int"], [], "name");
+            expect(result.args).to.have.deep.members([
+                { var: "résumé", type: "str" },
+                { var: "λ", type: "int" },
+            ]);
+        });
+
+        it("should parse Unicode kwarg names", () => {
+            const result = parseParameters(["_ñame: str = 'abc'"], [], "name");
+            expect(result.kwargs).to.have.deep.members([
+                { var: "_ñame", default: "'abc'", type: "str" },
+            ]);
+        });
+    });
+
     describe("parseReturns", () => {
         it("should parse return types", () => {
             const parameterTokens = ["-> List[int]"];
