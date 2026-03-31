@@ -2,24 +2,51 @@
 // Licensed under the MIT License.
 // Code borrowed from https://github.com/microsoft/vscode-python
 
-import * as stackTrace from "stack-trace";
 import { basename as pathBasename, sep as pathSep } from "path";
 import { extensionRoot, debug } from "./constants";
+
+interface StackFrame {
+    filename: string | null;
+    lineno: number | null;
+    colno: number | null;
+    callSite: string;
+}
+
+const FRAME_RE = /^\s*at\s+(?:(.+?)\s+\()?(.*):(\d+):(\d+)\)?\s*$/;
+
+function parseStack(ex: Error): StackFrame[] {
+    const lines = (ex.stack ?? "").split("\n");
+    const frames: StackFrame[] = [];
+    for (const line of lines) {
+        const m = FRAME_RE.exec(line);
+        if (!m) {
+            if (/^\s*at\s+<anonymous>/.test(line)) {
+                frames.push({ filename: null, lineno: null, colno: null, callSite: "" });
+            }
+            continue;
+        }
+        frames.push({
+            filename: m[2] ?? null,
+            lineno: m[3] != null ? parseInt(m[3], 10) : null,
+            colno: m[4] != null ? parseInt(m[4], 10) : null,
+            callSite: m[1] ?? "",
+        });
+    }
+    return frames;
+}
 
 export function getStackTrace(ex: Error): string {
     // We aren't showing the error message (ex.message) since it might
     // contain PII.
     let trace = "\t";
-    for (const frame of stackTrace.parse(ex)) {
-        let filename = frame.getFileName();
+    for (const frame of parseStack(ex)) {
+        let filename = frame.filename;
         if (filename) {
             if (!debug && !isExtensionFile(filename)) {
                 continue;
             }
             filename = sanitizeFilename(filename);
-            const lineno = frame.getLineNumber();
-            const colno = frame.getColumnNumber();
-            trace += `\n\tat ${getCallSite(frame)} ${filename}:${lineno}:${colno}`;
+            trace += `\n\tat ${sanitizeCallSite(frame.callSite)} ${filename}:${frame.lineno}:${frame.colno}`;
         } else {
             trace += "\n\tat <anonymous>";
         }
@@ -59,18 +86,6 @@ function sanitizeName(name: string): string {
     }
 }
 
-function getCallSite(frame: stackTrace.StackFrame) {
-    const parts: string[] = [];
-    if (typeof frame.getTypeName() === "string" && frame.getTypeName().length > 0) {
-        parts.push(frame.getTypeName());
-    }
-    if (typeof frame.getMethodName() === "string" && frame.getMethodName().length > 0) {
-        parts.push(frame.getMethodName());
-    }
-    if (typeof frame.getFunctionName() === "string" && frame.getFunctionName().length > 0) {
-        if (parts.length !== 2 || parts.join(".") !== frame.getFunctionName()) {
-            parts.push(frame.getFunctionName());
-        }
-    }
-    return parts.map(sanitizeName).join(".");
+function sanitizeCallSite(callSite: string): string {
+    return callSite.split(".").map(sanitizeName).join(".");
 }

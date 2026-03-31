@@ -185,9 +185,7 @@
         "typescript": "5.9.3"
     },
     "dependencies": {
-        "@types/stack-trace": "^0.0.29",
         "mustache": "^4.2.0",
-        "stack-trace": "^0.0.10",
         "ts-dedent": "^2.2.0"
     }
 }
