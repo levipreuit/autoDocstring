@@ -34,7 +34,7 @@ function getTypeFromTypeHint(parameter: string): string {
 }
 
 function guessTypeFromDefaultValue(parameter: string): string {
-    const pattern = /\w+\s*(?::[\w\[\], \.]+)?=\s*(.+)/;
+    const pattern = /\w+\s*(?::[\w[\], .]+)?=\s*(.+)/;
     const defaultValueMatch = pattern.exec(parameter);
 
     if (defaultValueMatch == null || defaultValueMatch.length !== 2) {
@@ -131,7 +131,7 @@ function isHexadecimal(value: string): boolean {
 }
 
 function isString(value: string): boolean {
-    const pattern = /^\".*\"$|^\'.*\'$/;
+    const pattern = /^".*"$|^'.*'$/;
     return pattern.test(value);
 }
 

@@ -22,11 +22,11 @@ async function main() {
             ],
             timeout: 120_000,
         });
-    } catch (err) {
+    } catch {
         console.error("Failed to run tests");
         process.exit(1);
     }
 }
 
-// eslint-disable-next-line @typescript-eslint/no-floating-promises
+ 
 main();
