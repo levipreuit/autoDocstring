@@ -124,8 +124,8 @@ function parseReturnFromDefinition(parameters: string[]): Returns | null {
             continue;
         }
 
-        // Skip "-> None" annotations
-        return match[2] === "None" ? null : { type: match[2] };
+        const NO_RETURN_TYPES = new Set(["None", "NoReturn", "Never"]);
+        return NO_RETURN_TYPES.has(match[2]) ? null : { type: match[2] };
     }
 
     return null;

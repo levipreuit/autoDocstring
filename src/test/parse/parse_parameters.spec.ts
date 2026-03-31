@@ -138,6 +138,16 @@ describe("parseParameters()", () => {
             expect(result.returns).to.deep.equal({ type: "tuple[*Ts]" });
         });
 
+        it("should not parse '-> NoReturn' return types", () => {
+            const result = parseParameters(["-> NoReturn"], [], "name");
+            expect(result.returns).to.deep.equal(undefined);
+        });
+
+        it("should not parse '-> Never' return types", () => {
+            const result = parseParameters(["-> Never"], [], "name");
+            expect(result.returns).to.deep.equal(undefined);
+        });
+
         it("should not parse '-> None' return types", () => {
             const parameterTokens = ["-> None"];
             const result = parseParameters(parameterTokens, [], "name");
