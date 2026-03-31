@@ -32,6 +32,11 @@ export function activate(context: vs.ExtensionContext): void {
                 language,
                 {
                     provideCompletionItems: (document: vs.TextDocument, position: vs.Position) => {
+                        const generateOnEnter = vs.workspace
+                            .getConfiguration(extensionID)
+                            .get<boolean>("generateDocstringOnEnter");
+                        if (!generateOnEnter) return undefined;
+
                         if (validEnterActivation(document, position)) {
                             return [new AutoDocstringCompletionItem(document, position)];
                         }
