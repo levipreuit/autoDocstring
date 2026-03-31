@@ -93,6 +93,18 @@ describe("tokenizeDefinition()", () => {
         expect(result).to.have.ordered.members([`x:Literal["r", "w", "a"]`, `-> Literal[1, 2, 3]`]);
     });
 
+    it("should tokenize tuple return types", () => {
+        const functionDefinition = "def func(a: int) -> (int, str):";
+        const result = tokenizeDefinition(functionDefinition);
+        expect(result).to.have.ordered.members(["a:int", "-> (int, str)"]);
+    });
+
+    it("should tokenize starred return types", () => {
+        const functionDefinition = "def func() -> tuple[*Ts]:";
+        const result = tokenizeDefinition(functionDefinition);
+        expect(result).to.have.ordered.members(["-> tuple[*Ts]"]);
+    });
+
     it("should split class definition arguments", () => {
         const functionDefinition = "class abc_c(arg, arg_2):";
         const result = tokenizeDefinition(functionDefinition);

@@ -128,6 +128,16 @@ describe("parseParameters()", () => {
             });
         });
 
+        it("should parse tuple return types", () => {
+            const result = parseParameters(["-> (int, str)"], [], "name");
+            expect(result.returns).to.deep.equal({ type: "(int, str)" });
+        });
+
+        it("should parse starred return types", () => {
+            const result = parseParameters(["-> tuple[*Ts]"], [], "name");
+            expect(result.returns).to.deep.equal({ type: "tuple[*Ts]" });
+        });
+
         it("should not parse '-> None' return types", () => {
             const parameterTokens = ["-> None"];
             const result = parseParameters(parameterTokens, [], "name");
