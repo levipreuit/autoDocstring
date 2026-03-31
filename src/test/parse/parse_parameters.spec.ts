@@ -160,6 +160,20 @@ describe("parseParameters()", () => {
         });
     });
 
+    describe("parseYields (async generators)", () => {
+        it("should produce yields for AsyncGenerator return type", () => {
+            const result = parseParameters(["-> AsyncGenerator[int, None]"], [], "name");
+            expect(result.yields).to.deep.equal({ type: "AsyncGenerator[int, None]" });
+            expect(result.returns).to.equal(undefined);
+        });
+
+        it("should produce yields for AsyncIterator return type", () => {
+            const result = parseParameters(["-> AsyncIterator[str]"], [], "name");
+            expect(result.yields).to.deep.equal({ type: "AsyncIterator[str]" });
+            expect(result.returns).to.equal(undefined);
+        });
+    });
+
     describe("parseYields", () => {
         it("should use the signature return type if it is an Iterator", () => {
             const parameterTokens = ["-> Iterator[int]"];

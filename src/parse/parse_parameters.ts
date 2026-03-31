@@ -167,5 +167,10 @@ function parseFromBody(body: string[], pattern: RegExp): Returns | Yields {
 }
 
 function isIterator(type: string): boolean {
-    return type.startsWith("Generator") || type.startsWith("Iterator");
+    return (
+        type.startsWith("Generator") ||
+        type.startsWith("Iterator") ||
+        type.startsWith("AsyncGenerator") ||
+        type.startsWith("AsyncIterator")
+    );
 }
