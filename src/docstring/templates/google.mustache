@@ -8,9 +8,15 @@ Args:
 {{#args}}
     {{var}} ({{typePlaceholder}}): {{descriptionPlaceholder}}
 {{/args}}
+{{#varArgs}}
+    *{{var}} ({{typePlaceholder}}): {{descriptionPlaceholder}}
+{{/varArgs}}
 {{#kwargs}}
     {{var}} ({{typePlaceholder}}, optional): {{descriptionPlaceholder}}. Defaults to {{&default}}.
 {{/kwargs}}
+{{#doubleStarKwargs}}
+    **{{var}} ({{typePlaceholder}}): {{descriptionPlaceholder}}
+{{/doubleStarKwargs}}
 {{/parametersExist}}
 {{#exceptionsExist}}
 

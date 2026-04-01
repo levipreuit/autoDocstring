@@ -10,10 +10,18 @@ Parameters
 {{var}}
     {{descriptionPlaceholder}}
 {{/args}}
+{{#varArgs}}
+*{{var}}
+    {{descriptionPlaceholder}}
+{{/varArgs}}
 {{#kwargs}}
 {{var}}, optional
     {{descriptionPlaceholder}}, by default {{&default}}
 {{/kwargs}}
+{{#doubleStarKwargs}}
+**{{var}}
+    {{descriptionPlaceholder}}
+{{/doubleStarKwargs}}
 {{/parametersExist}}
 {{#returnsExist}}
 

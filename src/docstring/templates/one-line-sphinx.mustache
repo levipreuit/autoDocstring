@@ -6,9 +6,15 @@
 {{#args}}
 :param {{typePlaceholder}} {{var}}: {{descriptionPlaceholder}}
 {{/args}}
+{{#varArgs}}
+:param {{typePlaceholder}} *{{var}}: {{descriptionPlaceholder}}
+{{/varArgs}}
 {{#kwargs}}
 :param {{typePlaceholder}} {{var}}: {{descriptionPlaceholder}}, defaults to {{&default}}
 {{/kwargs}}
+{{#doubleStarKwargs}}
+:param {{typePlaceholder}} **{{var}}: {{descriptionPlaceholder}}
+{{/doubleStarKwargs}}
 {{#exceptions}}
 :raises {{type}}: {{descriptionPlaceholder}}
 {{/exceptions}}

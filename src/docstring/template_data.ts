@@ -13,6 +13,8 @@ export class TemplateData {
     public decorators: Decorator[];
     public args: Argument[];
     public kwargs: KeywordArgument[];
+    public varArgs: Argument | undefined;
+    public doubleStarKwargs: Argument | undefined;
     public exceptions: Exception[];
     public returns: Returns;
     public yields: Yields;
@@ -25,11 +27,14 @@ export class TemplateData {
         guessTypes: boolean,
         includeName: boolean,
         includeExtendedSummary: boolean,
+        includeVarArgs = true,
     ) {
         this.name = docstringParts.name;
         this.decorators = docstringParts.decorators;
         this.args = docstringParts.args;
         this.kwargs = docstringParts.kwargs;
+        this.varArgs = includeVarArgs ? docstringParts.varArgs : undefined;
+        this.doubleStarKwargs = includeVarArgs ? docstringParts.doubleStarKwargs : undefined;
         this.exceptions = docstringParts.exceptions;
         this.returns = docstringParts.returns;
         this.yields = docstringParts.yields;
@@ -78,15 +83,16 @@ export class TemplateData {
     }
 
     public argsExist(): boolean {
-        return this.args.length > 0;
+        return this.args.length > 0 || this.varArgs !== undefined;
     }
 
     public kwargsExist(): boolean {
-        return this.kwargs.length > 0;
+        return this.kwargs.length > 0 || this.doubleStarKwargs !== undefined;
     }
 
     public parametersExist(): boolean {
-        return this.args.length > 0 || this.kwargs.length > 0;
+        return this.args.length > 0 || this.kwargs.length > 0 ||
+               this.varArgs !== undefined || this.doubleStarKwargs !== undefined;
     }
 
     public exceptionsExist(): boolean {
@@ -110,6 +116,14 @@ export class TemplateData {
             kwarg.type = undefined;
         }
 
+        if (this.varArgs !== undefined) {
+            this.varArgs.type = undefined;
+        }
+
+        if (this.doubleStarKwargs !== undefined) {
+            this.doubleStarKwargs.type = undefined;
+        }
+
         if (this.yieldsExist()) {
             this.yields.type = undefined;
         }
@@ -130,6 +144,14 @@ export class TemplateData {
             if (kwarg.type === undefined) {
                 kwarg.type = placeholder;
             }
+        }
+
+        if (this.varArgs !== undefined && this.varArgs.type === undefined) {
+            this.varArgs.type = placeholder;
+        }
+
+        if (this.doubleStarKwargs !== undefined && this.doubleStarKwargs.type === undefined) {
+            this.doubleStarKwargs.type = placeholder;
         }
 
         const returns = this.returns;

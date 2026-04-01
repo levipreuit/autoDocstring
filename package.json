@@ -138,6 +138,11 @@
                     ],
                     "scope": "window",
                     "description": "Output log information"
+                },
+                "autoDocstring.includeVarArgs": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Include *args and **kwargs in the generated docstring"
                 }
             }
         }

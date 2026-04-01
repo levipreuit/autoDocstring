@@ -5,6 +5,8 @@ export interface DocstringParts {
     decorators: Decorator[];
     args: Argument[];
     kwargs: KeywordArgument[];
+    varArgs?: Argument;
+    doubleStarKwargs?: Argument;
     exceptions: Exception[];
     returns: Returns;
     yields: Yields;

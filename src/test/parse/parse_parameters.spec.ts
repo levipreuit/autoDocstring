@@ -35,6 +35,8 @@ describe("parseParameters()", () => {
                 { var: "param3", default: "1", type: "int" },
                 { var: "param4", default: "'abc'", type: "str" },
             ],
+            varArgs: undefined,
+            doubleStarKwargs: undefined,
             returns: { type: "int" },
             yields: undefined,
             exceptions: [{ type: "Exception" }, { type: "Exception2" }],
@@ -63,6 +65,8 @@ describe("parseParameters()", () => {
             name: "name",
             args: [{ var: "param1", type: `Literal["foo"]` }],
             kwargs: [{ var: "param2", default: `"bar"`, type: `Literal['bar']` }],
+            varArgs: undefined,
+            doubleStarKwargs: undefined,
             returns: { type: `Literal["baz"]` },
             decorators: [],
             exceptions: [],
@@ -288,6 +292,43 @@ describe("parseParameters()", () => {
         const result = parseParameters([], functionContent, "");
 
         expect(result.exceptions).to.eql([]);
+    });
+
+    describe("parseVarArgs and parseDoubleStarKwargs", () => {
+        it("should parse *args with type annotation", () => {
+            const result = parseParameters(["*args: int"], [], "name");
+            expect(result.varArgs).to.deep.equal({ var: "args", type: "int" });
+        });
+
+        it("should parse *args without type annotation", () => {
+            const result = parseParameters(["*args"], [], "name");
+            expect(result.varArgs).to.deep.equal({ var: "args", type: undefined });
+        });
+
+        it("should parse **kwargs with type annotation", () => {
+            const result = parseParameters(["**kwargs: str"], [], "name");
+            expect(result.doubleStarKwargs).to.deep.equal({ var: "kwargs", type: "str" });
+        });
+
+        it("should parse **kwargs without type annotation", () => {
+            const result = parseParameters(["**kwargs"], [], "name");
+            expect(result.doubleStarKwargs).to.deep.equal({ var: "kwargs", type: undefined });
+        });
+
+        it("should not parse bare * separator as varArgs", () => {
+            const result = parseParameters(["param1", "*", "param2 = 1"], [], "name");
+            expect(result.varArgs).to.equal(undefined);
+        });
+
+        it("should not include *args in the args array", () => {
+            const result = parseParameters(["*args: int", "param1"], [], "name");
+            expect(result.args).to.have.deep.members([{ var: "param1", type: undefined }]);
+        });
+
+        it("should not include **kwargs (no default) in the kwargs array", () => {
+            const result = parseParameters(["**kwargs: str"], [], "name");
+            expect(result.kwargs).to.deep.equal([]);
+        });
     });
 
     context("when the parameters have strange spacing", () => {

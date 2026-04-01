@@ -15,6 +15,7 @@ export class DocstringFactory {
     private includeDescription: boolean;
     private includeName: boolean;
     private guessTypes: boolean;
+    private includeVarArgs: boolean;
 
     constructor(
         template: string,
@@ -23,6 +24,7 @@ export class DocstringFactory {
         includeDescription = true,
         includeName = false,
         guessTypes = true,
+        includeVarArgs = true,
     ) {
         this.quoteStyle = quoteStyle;
 
@@ -30,6 +32,7 @@ export class DocstringFactory {
         this.guessTypes = guessTypes;
         this.includeName = includeName;
         this.includeDescription = includeDescription;
+        this.includeVarArgs = includeVarArgs;
 
         this.template = template;
     }
@@ -40,6 +43,7 @@ export class DocstringFactory {
             this.guessTypes,
             this.includeName,
             this.includeDescription,
+            this.includeVarArgs,
         );
 
         let docstring = render(this.template, templateData);

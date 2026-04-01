@@ -9,6 +9,9 @@ Arguments:
 <%#args%>
     <%var%> {<%typePlaceholder%>} -- <%descriptionPlaceholder%>
 <%/args%>
+<%#varArgs%>
+    *<%var%> {<%typePlaceholder%>} -- <%descriptionPlaceholder%>
+<%/varArgs%>
 <%/argsExist%>
 <%#kwargsExist%>
 
@@ -16,6 +19,9 @@ Keyword Arguments:
 <%#kwargs%>
     <%var%> {<%typePlaceholder%>} -- <%descriptionPlaceholder%> (default: {<%&default%>})
 <%/kwargs%>
+<%#doubleStarKwargs%>
+    **<%var%> {<%typePlaceholder%>} -- <%descriptionPlaceholder%>
+<%/doubleStarKwargs%>
 <%/kwargsExist%>
 <%#exceptionsExist%>
 

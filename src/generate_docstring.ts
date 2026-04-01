@@ -53,6 +53,7 @@ export class AutoDocstring {
             config.get("includeExtendedSummary") === true,
             config.get("includeName") === true,
             config.get("guessTypes") === true,
+            config.get("includeVarArgs") !== false,
         );
         logDebug(docstringFactory.toString());
 

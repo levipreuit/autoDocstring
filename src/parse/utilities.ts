@@ -37,10 +37,10 @@ export function stripMultiLineStrings(lines: string[]): string[] {
 
     for (const line of lines) {
         if (delimiter !== null) {
-            const closeIdx = line.indexOf(delimiter);
-            if (closeIdx !== -1) {
+            const closeIdx2 = line.indexOf(delimiter);
+            if (closeIdx2 !== -1) {
                 delimiter = null;
-                result.push(line.slice(closeIdx + 3));
+                result.push(line.slice(closeIdx2 + 3));
             } else {
                 result.push("");
             }

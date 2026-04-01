@@ -19,6 +19,8 @@ export function parseParameters(
         decorators: parseDecorators(parameterTokens),
         args: parseArguments(parameterTokens),
         kwargs: parseKeywordArguments(parameterTokens),
+        varArgs: parseVarArgs(parameterTokens),
+        doubleStarKwargs: parseDoubleStarKwargs(parameterTokens),
         returns: parseReturn(parameterTokens, body),
         yields: parseYields(parameterTokens, body),
         exceptions: parseExceptions(body),
@@ -84,6 +86,40 @@ function parseKeywordArguments(parameters: string[]): KeywordArgument[] {
     }
 
     return kwargs;
+}
+
+function parseVarArgs(parameters: string[]): Argument | undefined {
+    const pattern = /^\*([\p{L}\p{N}_]+)/u;
+
+    for (const param of parameters) {
+        const trimmed = param.trim();
+        if (!trimmed.startsWith("*") || trimmed.startsWith("**")) {
+            continue;
+        }
+        const match = trimmed.match(pattern);
+        if (match == null) {
+            continue;
+        }
+        return { var: match[1], type: guessType(trimmed.slice(1)) };
+    }
+    return undefined;
+}
+
+function parseDoubleStarKwargs(parameters: string[]): Argument | undefined {
+    const pattern = /^\*\*([\p{L}\p{N}_]+)/u;
+
+    for (const param of parameters) {
+        const trimmed = param.trim();
+        if (!trimmed.startsWith("**")) {
+            continue;
+        }
+        const match = trimmed.match(pattern);
+        if (match == null) {
+            continue;
+        }
+        return { var: match[1], type: guessType(trimmed.slice(2)) };
+    }
+    return undefined;
 }
 
 function parseReturn(parameters: string[], body: string[]): Returns {
