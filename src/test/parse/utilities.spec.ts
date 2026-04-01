@@ -1,10 +1,36 @@
 import chai = require("chai");
 import "mocha";
 
-import { getDefaultIndentation, preprocessLines } from "../../parse/utilities";
+import { getDefaultIndentation, preprocessLines, stripMultiLineStrings } from "../../parse/utilities";
 
 chai.config.truncateThreshold = 0;
 const expect = chai.expect;
+
+describe("stripMultiLineStrings()", () => {
+    it("should pass through lines with no triple quotes", () => {
+        const lines = ["def foo(x):", "    return x"];
+        expect(stripMultiLineStrings(lines)).to.deep.equal(lines);
+    });
+
+    it("should blank out lines inside a triple-double-quote string", () => {
+        const lines = ['    x = """', "    content", '    """'];
+        expect(stripMultiLineStrings(lines)).to.deep.equal(['    x = ', "", ""]);
+    });
+
+    it("should blank out lines inside a triple-single-quote string", () => {
+        const lines = ["    x = '''", "    content", "    '''"];
+        expect(stripMultiLineStrings(lines)).to.deep.equal(["    x = ", "", ""]);
+    });
+
+    it("should strip inline triple-quoted strings", () => {
+        expect(stripMultiLineStrings(['    x = """hello"""'])).to.deep.equal(['    x = ']);
+    });
+
+    it("should keep content after a closing triple quote on the same line", () => {
+        const lines = ['    x = """', "    content", '    """ + y'];
+        expect(stripMultiLineStrings(lines)).to.deep.equal(['    x = ', "", ' + y']);
+    });
+});
 
 describe("getDefaultIndentation()", () => {
     it("should return 4 space indentation correctly", () => {

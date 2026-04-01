@@ -1,4 +1,4 @@
-import { blankLine, indentationOf, preprocessLines } from "./utilities";
+import { blankLine, indentationOf, preprocessLines, stripMultiLineStrings } from "./utilities";
 
 export function getBody(document: string, linePosition: number): string[] {
     const lines = document.split("\n");
@@ -23,7 +23,7 @@ export function getBody(document: string, linePosition: number): string[] {
         currentLineNum++;
     }
 
-    return preprocessLines(body);
+    return preprocessLines(stripMultiLineStrings(body));
 }
 
 function getBodyBaseIndentation(lines: string[], linePosition: number): number {

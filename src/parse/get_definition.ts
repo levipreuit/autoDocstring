@@ -1,4 +1,4 @@
-import { blankLine, preprocessLines } from "./utilities";
+import { blankLine, preprocessLines, stripMultiLineStrings } from "./utilities";
 
 export function getDefinition(document: string, linePosition: number): string {
     const precedingLines = getPrecedingLines(document, linePosition);
@@ -30,7 +30,7 @@ function getPrecedingLines(document: string, linePosition: number): string[] {
     const lines = document.split("\n");
     const rawPrecedingLines = lines.slice(0, linePosition);
 
-    const precedingLines = preprocessLines(rawPrecedingLines);
+    const precedingLines = preprocessLines(stripMultiLineStrings(rawPrecedingLines));
 
     return precedingLines;
 }
