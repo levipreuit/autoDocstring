@@ -84,6 +84,24 @@ describe("guessType()", () => {
         });
     });
 
+    context("when the parameter uses Annotated with metadata containing '='", () => {
+        it("should return the full Annotated type without truncation", () => {
+            expect(guessType("param: Annotated[int, Gt(0)]")).to.equal("Annotated[int, Gt(0)]");
+        });
+
+        it("should return Annotated type when metadata contains '='", () => {
+            expect(guessType("param: Annotated[int, Field(gt=0)]")).to.equal(
+                "Annotated[int, Field(gt=0)]",
+            );
+        });
+
+        it("should return Annotated type and ignore default value", () => {
+            expect(guessType("param: Annotated[int, Field(gt=0)] = 5")).to.equal(
+                "Annotated[int, Field(gt=0)]",
+            );
+        });
+    });
+
     context("when the parameter has a Unicode name", () => {
         it("should detect a type hint on a Unicode param name", () => {
             expect(guessType("résumé: str")).to.equal("str");

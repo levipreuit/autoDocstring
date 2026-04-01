@@ -17,20 +17,22 @@ function getTypeFromTypeHint(parameter: string): string {
     if (sections.length !== 2) {
         return undefined;
     }
-    const typeHint = sections[1];
 
-    const pattern = /\s*(['"]?[^=]+['"]?)\s*(=.*)?/;
-    const typeHintRegex = pattern.exec(typeHint);
+    const [type] = splitTypeAndDefault(sections[1].trim());
+    return type.replace(/^['"]|['"]$/g, "") || undefined;
+}
 
-    if (typeHintRegex == null) {
-        return undefined;
+function splitTypeAndDefault(typeSection: string): [string, string | undefined] {
+    let depth = 0;
+    for (let i = 0; i < typeSection.length; i++) {
+        const ch = typeSection[i];
+        if ("[({".includes(ch)) depth++;
+        else if ("])}".includes(ch)) depth--;
+        else if (ch === "=" && depth === 0) {
+            return [typeSection.slice(0, i).trim(), typeSection.slice(i + 1).trim()];
+        }
     }
-
-    // Remove enclosing quotes
-    let type = typeHintRegex[1].trim();
-    type = type.replace(/^['"]|['"]$/g, "");
-
-    return type;
+    return [typeSection.trim(), undefined];
 }
 
 function guessTypeFromDefaultValue(parameter: string): string {
