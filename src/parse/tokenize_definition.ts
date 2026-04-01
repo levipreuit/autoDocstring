@@ -31,6 +31,24 @@ function tokenizeParameterString(parameterString: string): string[] {
             '<' char,
             error management
         */
+        // Triple-quote strings must be handled before single-quote cases
+        if (
+            (char === '"' || char === "'") &&
+            parameterString.charAt(position - 1) === char &&
+            parameterString.charAt(position - 2) === char &&
+            (stack.length === 0 || stack[stack.length - 1] === char + char + char)
+        ) {
+            const tripleQ = char + char + char;
+            if (stack[stack.length - 1] === tripleQ) {
+                stack.pop();
+            } else {
+                stack.push(tripleQ);
+            }
+            arg = tripleQ + arg;
+            position -= 3;
+            continue;
+        }
+
         switch (true) {
             // 1. Check for top level comma and push arg to array
             case char === "," && stack.length === 0:
@@ -39,20 +57,22 @@ function tokenizeParameterString(parameterString: string): string[] {
                 position -= 1;
                 continue;
 
-            // 2. Check for closing double or single quote of string
-            case char === '"' && top === '"':
-            case char === "'" && top === "'":
+            // 2. Check for closing double or single quote of string (not backslash-escaped)
+            case char === '"' && top === '"' && parameterString.charAt(position - 1) !== '\\':
+            case char === "'" && top === "'" && parameterString.charAt(position - 1) !== '\\':
                 stack.pop();
                 break;
 
-            // 3.  Do nothing if quote at the top of stack
+            // 3. Do nothing if quote at the top of stack (single or triple)
             case top === '"':
             case top === "'":
+            case top === '"""':
+            case top === "'''":
                 break;
 
-            // 4. Push single and double quotes to stack
-            case char === '"':
-            case char === "'":
+            // 4. Push single and double quotes to stack (not backslash-escaped)
+            case char === '"' && parameterString.charAt(position - 1) !== '\\':
+            case char === "'" && parameterString.charAt(position - 1) !== '\\':
                 stack.push(char);
                 break;
 

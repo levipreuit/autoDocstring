@@ -53,6 +53,24 @@ describe("tokenizeDefinition()", () => {
         expect(result).to.have.ordered.members(["kwarg=1"]);
     });
 
+    it("should handle triple-quoted strings containing same-type inner quotes", () => {
+        const functionDefinition = 'def func(kwarg="""a "b" c"""):';
+        const result = tokenizeDefinition(functionDefinition);
+        expect(result).to.have.ordered.members(['kwarg="""a "b" c"""']);
+    });
+
+    it("should handle backslash-escaped quotes in defaults", () => {
+        const functionDefinition = 'def func(kwarg="he said \\"hello\\""):';
+        const result = tokenizeDefinition(functionDefinition);
+        expect(result).to.have.ordered.members(['kwarg="he said \\"hello\\""']);
+    });
+
+    it("should handle a triple-double-quote value inside single-quoted default", () => {
+        const functionDefinition = "def func(kwarg='\"\"\"'):";
+        const result = tokenizeDefinition(functionDefinition);
+        expect(result).to.have.ordered.members(["kwarg='\"\"\"'"]);
+    });
+
     it("should handle string literals", () => {
         const functionDefinition = 'def func(kwarg = """\nsomething\n""") :';
         const result = tokenizeDefinition(functionDefinition);
