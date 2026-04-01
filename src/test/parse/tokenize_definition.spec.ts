@@ -123,6 +123,24 @@ describe("tokenizeDefinition()", () => {
         expect(result).to.have.ordered.members(["-> tuple[*Ts]"]);
     });
 
+    it("should tokenize PEP 695 generic function with single type param", () => {
+        const functionDefinition = "def func[T](x: T) -> T:";
+        const result = tokenizeDefinition(functionDefinition);
+        expect(result).to.have.ordered.members(["x:T", "-> T"]);
+    });
+
+    it("should tokenize PEP 695 generic function with multiple type params", () => {
+        const functionDefinition = "def func[T, U](x: T, y: U):";
+        const result = tokenizeDefinition(functionDefinition);
+        expect(result).to.have.ordered.members(["x:T", "y:U"]);
+    });
+
+    it("should tokenize PEP 695 generic function with bounded type param", () => {
+        const functionDefinition = "def func[T: int](x: T):";
+        const result = tokenizeDefinition(functionDefinition);
+        expect(result).to.have.ordered.members(["x:T"]);
+    });
+
     it("should split class definition arguments", () => {
         const functionDefinition = "class abc_c(arg, arg_2):";
         const result = tokenizeDefinition(functionDefinition);

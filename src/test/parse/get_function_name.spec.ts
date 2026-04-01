@@ -21,6 +21,12 @@ describe("getFunctionName()", () => {
         expect(result).to.eql("Func1");
     });
 
+    it("should get the function name from a PEP 695 generic function", () => {
+        const functionDefinition = "def process[T](x: T):";
+        const result = getFunctionName(functionDefinition);
+        expect(result).to.eql("process");
+    });
+
     it("should get a Unicode function name (PEP 3131)", () => {
         const functionDefinition = "def résumé(param):";
         const result = getFunctionName(functionDefinition);
