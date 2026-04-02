@@ -170,7 +170,7 @@ function parseReturn(parameters: string[], body: string[]): Returns {
     const returnType = parseReturnFromDefinition(parameters);
 
     if (returnType == null || isIterator(returnType.type)) {
-        return parseFromBody(body, /return /);
+        return parseFromBody(body, /\breturn /);
     }
 
     return returnType;
@@ -185,7 +185,7 @@ function parseYields(parameters: string[], body: string[]): Yields {
 
     // To account for functions that yield but don't have a yield signature
     const yieldType = returnType ? returnType.type : undefined;
-    const yieldInBody = parseFromBody(body, /yield /);
+    const yieldInBody = parseFromBody(body, /\byield /);
 
     if (yieldInBody != null && yieldType != undefined) {
         yieldInBody.type = `Iterator[${yieldType}]`;
@@ -225,7 +225,7 @@ function parseExceptions(body: string[]): Exception[] {
         exceptions.push({ type: match[1] });
     }
 
-    return exceptions;
+    return exceptions.filter((e, i, arr) => arr.findIndex((x) => x.type === e.type) === i);
 }
 
 export function inArray<type>(item: type, array: type[]) {

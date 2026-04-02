@@ -57,6 +57,12 @@ describe("getBody()", () => {
 
         expect(result2).to.have.deep.members([]);
     });
+
+    it("should not include return statements from nested inner functions (issue #114)", () => {
+        const result = getBody(nestedFunctionBody, 2);
+        expect(result).to.not.include("return True");
+        expect(result).to.include("return x");
+    });
 });
 
 const basicFunction = `
@@ -126,4 +132,16 @@ def no_body():
 
 def next_no_body():
 
+`;
+
+const nestedFunctionBody = `
+def outer():
+
+    x = 1
+    def inner():
+        return True
+    return x
+
+def next_func():
+    pass
 `;

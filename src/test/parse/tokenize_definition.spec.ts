@@ -155,10 +155,38 @@ describe("tokenizeDefinition()", () => {
         expect(result).to.have.lengthOf(0);
     });
 
+    it("should tokenize a Unicode function name (PEP 3131)", () => {
+        const functionDefinition = "def résumé(param):";
+        const result = tokenizeDefinition(functionDefinition);
+        expect(result).to.have.ordered.members(["param"]);
+    });
+
     it("should ignore comments at the end of the definition", () => {
         const functionDefinition = "def abc_c(arg, arg_2): # Something";
         const result = tokenizeDefinition(functionDefinition);
 
         expect(result).to.have.ordered.members(["arg", "arg_2"]);
+    });
+
+    it("should ignore inline comments in a multiline definition (PR #280)", () => {
+        const functionDefinition = `def abc_c(\n    arg, # first param\n    arg_2, # second param\n    arg_3 # third param\n    ):`;
+        const result = tokenizeDefinition(functionDefinition);
+        expect(result).to.have.ordered.members(["arg", "arg_2", "arg_3"]);
+    });
+
+    it("should ignore a comment on the final parameter line with no trailing newline (PR #280 bug fix)", () => {
+        const functionDefinition = `def func(\n    arg # comment with no newline):`;
+        const result = tokenizeDefinition(functionDefinition);
+        expect(result).to.have.ordered.members(["arg"]);
+    });
+
+    it("should tokenize return type with quoted forward reference inside brackets (issue #248)", () => {
+        const result = tokenizeDefinition('def foo(x: int, y: str) -> Iterable["ForwardRef"]:');
+        expect(result).to.have.ordered.members(["x:int", "y:str", '-> Iterable["ForwardRef"]']);
+    });
+
+    it("should tokenize return type with single-quoted forward reference inside brackets (issue #248)", () => {
+        const result = tokenizeDefinition("def foo(x: int) -> Optional['MyClass']:");
+        expect(result).to.have.ordered.members(["x:int", "-> Optional['MyClass']"]);
     });
 });

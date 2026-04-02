@@ -298,6 +298,15 @@ describe("parseParameters()", () => {
         expect(result.exceptions).to.eql([]);
     });
 
+    it("should deduplicate exceptions raised multiple times (issue #250)", () => {
+        const body = ["raise ValueError", "raise ValueError", "raise TypeError"];
+        const result = parseParameters([], body, "");
+        expect(result.exceptions).to.have.deep.members([
+            { type: "ValueError" },
+            { type: "TypeError" },
+        ]);
+    });
+
     describe("parsePositionalOnlyArgs and parseKeywordOnlyArgs (PEP 570)", () => {
         it("should parse positional-only args (before /)", () => {
             const result = parseParameters(["a: int", "b", "/", "c"], [], "name");
@@ -403,6 +412,28 @@ describe("parseParameters()", () => {
             expect(result.returns).to.deep.equal({
                 type: "int",
             });
+        });
+    });
+
+    describe("body scan word boundaries (PR #296)", () => {
+        it("should not produce a returns section when body contains a variable with 'return' in its name", () => {
+            const result = parseParameters([], ["my_return = 5"], "name");
+            expect(result.returns).to.equal(undefined);
+        });
+
+        it("should not produce a yields section when body contains a variable with 'yield' in its name", () => {
+            const result = parseParameters([], ["my_yield = gen()"], "name");
+            expect(result.yields).to.equal(undefined);
+        });
+
+        it("should still detect a real return statement in the body", () => {
+            const result = parseParameters([], ["    return value"], "name");
+            expect(result.returns).to.deep.equal({ type: undefined });
+        });
+
+        it("should still detect a real yield statement in the body", () => {
+            const result = parseParameters([], ["    yield value"], "name");
+            expect(result.yields).to.deep.equal({ type: undefined });
         });
     });
 });

@@ -23,7 +23,31 @@ export function getBody(document: string, linePosition: number): string[] {
         currentLineNum++;
     }
 
-    return preprocessLines(stripMultiLineStrings(body));
+    return preprocessLines(stripMultiLineStrings(filterNestedScopes(body, originalIndentation)));
+}
+
+function filterNestedScopes(lines: string[], _baseIndentation: number): string[] {
+    const result: string[] = [];
+    let nestedDepth: number | null = null;
+
+    for (const line of lines) {
+        const indent = indentationOf(line);
+
+        if (nestedDepth !== null) {
+            if (indent > nestedDepth) {
+                continue;
+            }
+            nestedDepth = null;
+        }
+
+        if (/^\s*(?:async\s+)?(?:def|class)\s/.test(line)) {
+            nestedDepth = indent;
+        }
+
+        result.push(line);
+    }
+
+    return result;
 }
 
 function getBodyBaseIndentation(lines: string[], linePosition: number): number {

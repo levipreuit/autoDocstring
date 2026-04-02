@@ -1,19 +1,34 @@
 export function tokenizeDefinition(functionDefinition: string): string[] {
     const definitionPattern =
-        /(?:def|class)\s+\w+(?:\[[^\]]*\])?\s*\(([\s\S]*?)\)\s*(->\s*(["']?)[\w[\], |.()*]*\3)?:\s*(?:#.*)?$/;
+        /(?:def|class)\s+[\p{L}\p{N}_]+(?:\[[^\]]*\])?\s*\(([\s\S]*?)\)\s*(->\s*(["']?)[\w[\], |.()*"']*\3)?:\s*(?:#.*)?$/u;
 
     const match = definitionPattern.exec(functionDefinition);
     if (match == undefined || match[1] == undefined) {
         return [];
     }
 
-    const tokens = tokenizeParameterString(match[1]);
+    const tokens = tokenizeParameterString(stripComments(match[1]));
 
     if (match[2] != undefined) {
         tokens.push(match[2]);
     }
 
     return tokens;
+}
+
+function stripComments(parameterString: string): string {
+    let result = "";
+    let i = 0;
+    while (i < parameterString.length) {
+        if (parameterString[i] === "#") {
+            const eol = parameterString.indexOf("\n", i);
+            if (eol === -1) break; // comment runs to end of string — drop remainder
+            i = eol; // resume at the newline; it will be added on the next iteration
+        } else {
+            result += parameterString[i++];
+        }
+    }
+    return result;
 }
 
 function tokenizeParameterString(parameterString: string): string[] {

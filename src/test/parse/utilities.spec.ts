@@ -83,4 +83,9 @@ describe("preprocessLines()", () => {
             'foo'
         ]);
     });
+
+    it("should strip trailing backslash line continuation characters (issue #182)", () => {
+        const result = preprocessLines(["def foo(x,\\", "        y):"]);
+        expect(result).to.deep.equal(["def foo(x,", "y):"]);
+    });
 });
