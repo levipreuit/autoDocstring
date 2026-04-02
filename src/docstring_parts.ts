@@ -7,6 +7,8 @@ export interface DocstringParts {
     kwargs: KeywordArgument[];
     varArgs?: Argument;
     doubleStarKwargs?: Argument;
+    positionalOnlyArgs: Argument[];
+    keywordOnlyArgs: Argument[];
     exceptions: Exception[];
     returns: Returns;
     yields: Yields;

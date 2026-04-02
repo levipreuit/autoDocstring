@@ -37,6 +37,8 @@ describe("parseParameters()", () => {
             ],
             varArgs: undefined,
             doubleStarKwargs: undefined,
+            positionalOnlyArgs: [],
+            keywordOnlyArgs: [],
             returns: { type: "int" },
             yields: undefined,
             exceptions: [{ type: "Exception" }, { type: "Exception2" }],
@@ -67,6 +69,8 @@ describe("parseParameters()", () => {
             kwargs: [{ var: "param2", default: `"bar"`, type: `Literal['bar']` }],
             varArgs: undefined,
             doubleStarKwargs: undefined,
+            positionalOnlyArgs: [],
+            keywordOnlyArgs: [],
             returns: { type: `Literal["baz"]` },
             decorators: [],
             exceptions: [],
@@ -292,6 +296,44 @@ describe("parseParameters()", () => {
         const result = parseParameters([], functionContent, "");
 
         expect(result.exceptions).to.eql([]);
+    });
+
+    describe("parsePositionalOnlyArgs and parseKeywordOnlyArgs (PEP 570)", () => {
+        it("should parse positional-only args (before /)", () => {
+            const result = parseParameters(["a: int", "b", "/", "c"], [], "name");
+            expect(result.positionalOnlyArgs).to.have.deep.members([
+                { var: "a", type: "int" },
+                { var: "b", type: undefined },
+            ]);
+        });
+
+        it("should parse keyword-only args (after bare *)", () => {
+            const result = parseParameters(["a", "*", "b: str", "c = 1"], [], "name");
+            expect(result.keywordOnlyArgs).to.have.deep.members([
+                { var: "b", type: "str" },
+            ]);
+        });
+
+        it("should return empty arrays when no / or bare * present", () => {
+            const result = parseParameters(["a", "b = 1"], [], "name");
+            expect(result.positionalOnlyArgs).to.deep.equal([]);
+            expect(result.keywordOnlyArgs).to.deep.equal([]);
+        });
+
+        it("should not mistake *args for the bare * separator", () => {
+            const result = parseParameters(["a", "*args", "b = 1"], [], "name");
+            expect(result.keywordOnlyArgs).to.deep.equal([]);
+        });
+
+        it("should include all args in args regardless of / or * boundary", () => {
+            const result = parseParameters(["a", "b", "/", "c", "*", "d"], [], "name");
+            expect(result.args).to.have.deep.members([
+                { var: "a", type: undefined },
+                { var: "b", type: undefined },
+                { var: "c", type: undefined },
+                { var: "d", type: undefined },
+            ]);
+        });
     });
 
     describe("parseVarArgs and parseDoubleStarKwargs", () => {

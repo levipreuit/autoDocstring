@@ -3,6 +3,10 @@
 
 {{extendedSummaryPlaceholder}}
 
+{{#positionalOnlyArgs}}
+:param {{var}}: (positional-only) {{descriptionPlaceholder}}
+:type {{var}}: {{typePlaceholder}}
+{{/positionalOnlyArgs}}
 {{#args}}
 :param {{var}}: {{descriptionPlaceholder}}
 :type {{var}}: {{typePlaceholder}}
@@ -11,6 +15,10 @@
 :param *{{var}}: {{descriptionPlaceholder}}
 :type *{{var}}: {{typePlaceholder}}
 {{/varArgs}}
+{{#keywordOnlyArgs}}
+:param {{var}}: (keyword-only) {{descriptionPlaceholder}}
+:type {{var}}: {{typePlaceholder}}
+{{/keywordOnlyArgs}}
 {{#kwargs}}
 :param {{var}}: {{descriptionPlaceholder}}, defaults to {{&default}}
 :type {{var}}: {{typePlaceholder}}, optional

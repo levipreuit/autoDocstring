@@ -6,6 +6,10 @@
 
 Parameters
 ----------
+{{#positionalOnlyArgs}}
+{{var}}, positional-only
+    {{descriptionPlaceholder}}
+{{/positionalOnlyArgs}}
 {{#args}}
 {{var}}
     {{descriptionPlaceholder}}
@@ -14,6 +18,10 @@ Parameters
 *{{var}}
     {{descriptionPlaceholder}}
 {{/varArgs}}
+{{#keywordOnlyArgs}}
+{{var}}, keyword-only
+    {{descriptionPlaceholder}}
+{{/keywordOnlyArgs}}
 {{#kwargs}}
 {{var}}, optional
     {{descriptionPlaceholder}}, by default {{&default}}

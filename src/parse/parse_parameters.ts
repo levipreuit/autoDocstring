@@ -21,6 +21,8 @@ export function parseParameters(
         kwargs: parseKeywordArguments(parameterTokens),
         varArgs: parseVarArgs(parameterTokens),
         doubleStarKwargs: parseDoubleStarKwargs(parameterTokens),
+        positionalOnlyArgs: parsePositionalOnlyArgs(parameterTokens),
+        keywordOnlyArgs: parseKeywordOnlyArgs(parameterTokens),
         returns: parseReturn(parameterTokens, body),
         yields: parseYields(parameterTokens, body),
         exceptions: parseExceptions(body),
@@ -120,6 +122,48 @@ function parseDoubleStarKwargs(parameters: string[]): Argument | undefined {
         return { var: match[1], type: guessType(trimmed.slice(2)) };
     }
     return undefined;
+}
+
+function parsePositionalOnlyArgs(parameters: string[]): Argument[] {
+    const excludedArgs = ["self", "cls"];
+    const pattern = /^([\p{L}\p{N}_]+)/u;
+    const slashIdx = parameters.findIndex((p) => p.trim() === "/");
+    if (slashIdx === -1) {
+        return [];
+    }
+
+    const args: Argument[] = [];
+    for (let i = 0; i < slashIdx; i++) {
+        const param = parameters[i].trim();
+        const match = param.match(pattern);
+        if (match == null || param.includes("=") || inArray(param, excludedArgs)) {
+            continue;
+        }
+        args.push({ var: match[1], type: guessType(param) });
+    }
+    return args;
+}
+
+function parseKeywordOnlyArgs(parameters: string[]): Argument[] {
+    const pattern = /^([\p{L}\p{N}_]+)/u;
+    const starIdx = parameters.findIndex((p) => p.trim() === "*");
+    if (starIdx === -1) {
+        return [];
+    }
+
+    const args: Argument[] = [];
+    for (let i = starIdx + 1; i < parameters.length; i++) {
+        const param = parameters[i].trim();
+        if (param.startsWith("*") || param.startsWith("->")) {
+            continue;
+        }
+        const match = param.match(pattern);
+        if (match == null || param.includes("=")) {
+            continue;
+        }
+        args.push({ var: match[1], type: guessType(param) });
+    }
+    return args;
 }
 
 function parseReturn(parameters: string[], body: string[]): Returns {

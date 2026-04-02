@@ -54,6 +54,7 @@ export class AutoDocstring {
             config.get("includeName") === true,
             config.get("guessTypes") === true,
             config.get("includeVarArgs") !== false,
+            config.get("includePosOnlyKwOnlyLabels") === true,
         );
         logDebug(docstringFactory.toString());
 

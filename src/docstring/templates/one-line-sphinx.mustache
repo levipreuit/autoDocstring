@@ -3,12 +3,18 @@
 
 {{extendedSummaryPlaceholder}}
 
+{{#positionalOnlyArgs}}
+:param {{typePlaceholder}} {{var}}: (positional-only) {{descriptionPlaceholder}}
+{{/positionalOnlyArgs}}
 {{#args}}
 :param {{typePlaceholder}} {{var}}: {{descriptionPlaceholder}}
 {{/args}}
 {{#varArgs}}
 :param {{typePlaceholder}} *{{var}}: {{descriptionPlaceholder}}
 {{/varArgs}}
+{{#keywordOnlyArgs}}
+:param {{typePlaceholder}} {{var}}: (keyword-only) {{descriptionPlaceholder}}
+{{/keywordOnlyArgs}}
 {{#kwargs}}
 :param {{typePlaceholder}} {{var}}: {{descriptionPlaceholder}}, defaults to {{&default}}
 {{/kwargs}}

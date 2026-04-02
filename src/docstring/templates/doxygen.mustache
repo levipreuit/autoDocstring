@@ -5,12 +5,18 @@
 {{extendedSummaryPlaceholder}}
 {{#parametersExist}}
 
+{{#positionalOnlyArgs}}
+@param {{var}} ({{typePlaceholder}}, positional-only): {{descriptionPlaceholder}}
+{{/positionalOnlyArgs}}
 {{#args}}
 @param {{var}} ({{typePlaceholder}}): {{descriptionPlaceholder}}
 {{/args}}
 {{#varArgs}}
 @param *{{var}} ({{typePlaceholder}}): {{descriptionPlaceholder}}
 {{/varArgs}}
+{{#keywordOnlyArgs}}
+@param {{var}} ({{typePlaceholder}}, keyword-only): {{descriptionPlaceholder}}
+{{/keywordOnlyArgs}}
 {{#kwargs}}
 @param {{var}} ({{typePlaceholder}}, optional): {{descriptionPlaceholder}}. Defaults to {{&default}}.
 {{/kwargs}}

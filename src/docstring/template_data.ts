@@ -15,6 +15,8 @@ export class TemplateData {
     public kwargs: KeywordArgument[];
     public varArgs: Argument | undefined;
     public doubleStarKwargs: Argument | undefined;
+    public positionalOnlyArgs: Argument[];
+    public keywordOnlyArgs: Argument[];
     public exceptions: Exception[];
     public returns: Returns;
     public yields: Yields;
@@ -28,14 +30,28 @@ export class TemplateData {
         includeName: boolean,
         includeExtendedSummary: boolean,
         includeVarArgs = true,
+        includePosOnlyKwOnlyLabels = false,
     ) {
         this.name = docstringParts.name;
         this.decorators = docstringParts.decorators;
-        this.args = docstringParts.args;
-        this.kwargs = docstringParts.kwargs;
         this.varArgs = includeVarArgs ? docstringParts.varArgs : undefined;
         this.doubleStarKwargs = includeVarArgs ? docstringParts.doubleStarKwargs : undefined;
+        this.kwargs = docstringParts.kwargs;
         this.exceptions = docstringParts.exceptions;
+
+        if (includePosOnlyKwOnlyLabels) {
+            this.positionalOnlyArgs = docstringParts.positionalOnlyArgs;
+            this.keywordOnlyArgs = docstringParts.keywordOnlyArgs;
+            const posOnlyVars = new Set(this.positionalOnlyArgs.map((a) => a.var));
+            const kwOnlyVars = new Set(this.keywordOnlyArgs.map((a) => a.var));
+            this.args = docstringParts.args.filter(
+                (a) => !posOnlyVars.has(a.var) && !kwOnlyVars.has(a.var),
+            );
+        } else {
+            this.positionalOnlyArgs = [];
+            this.keywordOnlyArgs = [];
+            this.args = docstringParts.args;
+        }
         this.returns = docstringParts.returns;
         this.yields = docstringParts.yields;
 
@@ -83,7 +99,8 @@ export class TemplateData {
     }
 
     public argsExist(): boolean {
-        return this.args.length > 0 || this.varArgs !== undefined;
+        return this.args.length > 0 || this.varArgs !== undefined ||
+               this.positionalOnlyArgs.length > 0 || this.keywordOnlyArgs.length > 0;
     }
 
     public kwargsExist(): boolean {
@@ -92,7 +109,8 @@ export class TemplateData {
 
     public parametersExist(): boolean {
         return this.args.length > 0 || this.kwargs.length > 0 ||
-               this.varArgs !== undefined || this.doubleStarKwargs !== undefined;
+               this.varArgs !== undefined || this.doubleStarKwargs !== undefined ||
+               this.positionalOnlyArgs.length > 0 || this.keywordOnlyArgs.length > 0;
     }
 
     public exceptionsExist(): boolean {
@@ -109,6 +127,14 @@ export class TemplateData {
 
     private removeTypes(): void {
         for (const arg of this.args) {
+            arg.type = undefined;
+        }
+
+        for (const arg of this.positionalOnlyArgs) {
+            arg.type = undefined;
+        }
+
+        for (const arg of this.keywordOnlyArgs) {
             arg.type = undefined;
         }
 
@@ -135,6 +161,18 @@ export class TemplateData {
 
     private addDefaultTypePlaceholders(placeholder: string): void {
         for (const arg of this.args) {
+            if (arg.type === undefined) {
+                arg.type = placeholder;
+            }
+        }
+
+        for (const arg of this.positionalOnlyArgs) {
+            if (arg.type === undefined) {
+                arg.type = placeholder;
+            }
+        }
+
+        for (const arg of this.keywordOnlyArgs) {
             if (arg.type === undefined) {
                 arg.type = placeholder;
             }

@@ -143,6 +143,11 @@
                     "type": "boolean",
                     "default": true,
                     "description": "Include *args and **kwargs in the generated docstring"
+                },
+                "autoDocstring.includePosOnlyKwOnlyLabels": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Label positional-only and keyword-only parameters separately in the generated docstring"
                 }
             }
         }
