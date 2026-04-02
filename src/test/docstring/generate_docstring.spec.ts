@@ -2,6 +2,7 @@ import chai = require("chai");
 import "mocha";
 import { DocstringFactory } from "../../docstring/docstring_factory";
 import { DocstringParts } from "../../docstring_parts";
+import { getTemplate } from "../../docstring/get_template";
 
 chai.config.truncateThreshold = 0;
 const expect = chai.expect;
@@ -468,6 +469,81 @@ describe("DocstringFactory", () => {
         });
     });
 });
+
+describe("template section ordering and formatting", () => {
+    context("google template", () => {
+        it("should place Raises after Returns (issue #289 parity)", () => {
+            const template = getTemplate("google");
+            const factory = new DocstringFactory(template);
+            const parts: DocstringParts = {
+                ...emptyParts,
+                returns: { type: "int" },
+                exceptions: [{ type: "ValueError" }],
+            };
+            const result = factory.generateDocstring(parts);
+            const returnsIdx = result.indexOf("Returns:");
+            const raisesIdx = result.indexOf("Raises:");
+            expect(returnsIdx).to.be.greaterThan(-1);
+            expect(raisesIdx).to.be.greaterThan(-1);
+            expect(returnsIdx).to.be.lessThan(raisesIdx);
+        });
+
+        it("should place Raises after Yields (issue #289 parity)", () => {
+            const template = getTemplate("google");
+            const factory = new DocstringFactory(template);
+            const parts: DocstringParts = {
+                ...emptyParts,
+                yields: { type: "int" },
+                exceptions: [{ type: "StopIteration" }],
+            };
+            const result = factory.generateDocstring(parts);
+            const yieldsIdx = result.indexOf("Yields:");
+            const raisesIdx = result.indexOf("Raises:");
+            expect(yieldsIdx).to.be.greaterThan(-1);
+            expect(raisesIdx).to.be.greaterThan(-1);
+            expect(yieldsIdx).to.be.lessThan(raisesIdx);
+        });
+    });
+
+    context("numpy-notypes template", () => {
+        it("should not indent Returns description when there is no type", () => {
+            const template = getTemplate("numpy-notypes");
+            const factory = new DocstringFactory(template, undefined, undefined, undefined, undefined, false);
+            const parts: DocstringParts = {
+                ...emptyParts,
+                returns: { type: undefined },
+            };
+            const result = factory.generateDocstring(parts);
+            // description placeholder should appear at column 0 (no leading spaces after newline)
+            expect(result).to.match(/\n\$\{\d+:_description_\}/);
+        });
+
+        it("should not indent Yields description when there is no type", () => {
+            const template = getTemplate("numpy-notypes");
+            const factory = new DocstringFactory(template, undefined, undefined, undefined, undefined, false);
+            const parts: DocstringParts = {
+                ...emptyParts,
+                yields: { type: undefined },
+            };
+            const result = factory.generateDocstring(parts);
+            expect(result).to.match(/\n\$\{\d+:_description_\}/);
+        });
+    });
+});
+
+const emptyParts: DocstringParts = {
+    name: "",
+    decorators: [],
+    args: [],
+    kwargs: [],
+    varArgs: undefined,
+    doubleStarKwargs: undefined,
+    positionalOnlyArgs: [],
+    keywordOnlyArgs: [],
+    returns: undefined,
+    yields: undefined,
+    exceptions: [],
+};
 
 const defaultDocstringComponents: DocstringParts = {
     name: "",

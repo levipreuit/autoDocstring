@@ -24,6 +24,20 @@ Args:
     **{{var}} ({{typePlaceholder}}): {{descriptionPlaceholder}}
 {{/doubleStarKwargs}}
 {{/parametersExist}}
+{{#returnsExist}}
+
+Returns:
+{{#returns}}
+    {{descriptionPlaceholder}}
+{{/returns}}
+{{/returnsExist}}
+{{#yieldsExist}}
+
+Yields:
+{{#yields}}
+    {{descriptionPlaceholder}}
+{{/yields}}
+{{/yieldsExist}}
 {{#exceptionsExist}}
 
 Raises:
@@ -31,17 +45,3 @@ Raises:
     {{type}}: {{descriptionPlaceholder}}
 {{/exceptions}}
 {{/exceptionsExist}}
-{{#returnsExist}}
-
-Returns:
-{{#returns}}
-    {{typePlaceholder}}: {{descriptionPlaceholder}}
-{{/returns}}
-{{/returnsExist}}
-{{#yieldsExist}}
-
-Yields:
-{{#yields}}
-    {{typePlaceholder}}: {{descriptionPlaceholder}}
-{{/yields}}
-{{/yieldsExist}}
