@@ -8,7 +8,7 @@ def function(arg1, arg2, kwarg1=1):
     :type arg2: _type_
     :param kwarg1: _description_, defaults to 1
     :type kwarg1: int, optional
-    :return: _description_
+    :returns: _description_
     :rtype: _type_
     """
     if arg2 > 1:

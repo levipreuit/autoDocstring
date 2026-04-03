@@ -9,7 +9,7 @@ def function(arg1, arg2, kwarg1=1):
     :param kwarg1: _description_, defaults to 1
     :type kwarg1: int, optional
     :raises FileExistsError: _description_
-    :return: _description_
+    :returns: _description_
     :rtype: _type_
     :yield: _description_
     :rtype: _type_

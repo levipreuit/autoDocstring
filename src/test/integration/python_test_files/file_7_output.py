@@ -14,7 +14,7 @@ def function(
     :type arg2: List[str] | Dict[str, int] | None
     :param kwarg1: _description_, defaults to 1
     :type kwarg1: int | float, optional
-    :return: _description_
+    :returns: _description_
     :rtype: List[str] | Dict[str, int] | None
     """
     return arg2
