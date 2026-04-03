@@ -113,6 +113,9 @@ export class DocstringFactory {
             }
         });
 
+        const lastIndex = snippetLines.length - 1;
+        snippetLines[lastIndex] = snippetLines[lastIndex].trimEnd();
+
         return snippetLines.join("\n");
     }
 }
