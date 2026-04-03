@@ -57,6 +57,11 @@ describe("getDefinition()", () => {
 
             expect(result).to.equal("");
         });
+
+        it("should not be confused by 'def' or 'class' inside string default values (PR #283)", () => {
+            const result = getDefinition(functionWithReservedWordDefaults, 7);
+            expect(result).to.equal('def func_with_defaults( b="def", c="class" ):');
+        });
     });
 
     context("when encountering a class", () => {
@@ -146,6 +151,16 @@ def gap_function():
     print('HELLO AGAIN')
 
 Something Else
+`;
+
+const functionWithReservedWordDefaults = `
+def another_func():
+    return 3
+
+def func_with_defaults(
+    b="def", c="class"
+):
+    """
 `;
 
 const basicClass = `

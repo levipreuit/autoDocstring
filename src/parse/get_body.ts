@@ -23,10 +23,10 @@ export function getBody(document: string, linePosition: number): string[] {
         currentLineNum++;
     }
 
-    return preprocessLines(stripMultiLineStrings(filterNestedScopes(body, originalIndentation)));
+    return preprocessLines(stripMultiLineStrings(filterNestedScopes(body)));
 }
 
-function filterNestedScopes(lines: string[], _baseIndentation: number): string[] {
+function filterNestedScopes(lines: string[]): string[] {
     const result: string[] = [];
     let nestedDepth: number | null = null;
 
