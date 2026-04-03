@@ -32,8 +32,8 @@ describe("parseParameters()", () => {
                 { var: "param2", type: "int" },
             ],
             kwargs: [
-                { var: "param3", default: "1", type: "int" },
-                { var: "param4", default: "'abc'", type: "str" },
+                { var: "param3", default: "1", type: "int", optional: true },
+                { var: "param4", default: "'abc'", type: "str", optional: false },
             ],
             varArgs: undefined,
             doubleStarKwargs: undefined,
@@ -66,7 +66,7 @@ describe("parseParameters()", () => {
         expect(result).to.eql({
             name: "name",
             args: [{ var: "param1", type: `Literal["foo"]` }],
-            kwargs: [{ var: "param2", default: `"bar"`, type: `Literal['bar']` }],
+            kwargs: [{ var: "param2", default: `"bar"`, type: `Literal['bar']`, optional: false }],
             varArgs: undefined,
             doubleStarKwargs: undefined,
             positionalOnlyArgs: [],
@@ -83,9 +83,21 @@ describe("parseParameters()", () => {
         const result = parseParameters(parameterTokens, [], "name");
 
         expect(result.kwargs).to.have.deep.members([
-            { var: "param1", default: "[1,2]", type: "List[int]" },
-            { var: "param2", default: "'abc'", type: "str" },
+            { var: "param1", default: "[1,2]", type: "List[int]", optional: false },
+            { var: "param2", default: "'abc'", type: "str", optional: true },
         ]);
+    });
+
+    describe("optional field on kwargs (issue #228)", () => {
+        it("should set optional=true for kwargs without a type hint", () => {
+            const result = parseParameters(["x = 5"], [], "name");
+            expect(result.kwargs[0].optional).to.equal(true);
+        });
+
+        it("should set optional=false for kwargs with a type hint", () => {
+            const result = parseParameters(["x: int = 5"], [], "name");
+            expect(result.kwargs[0].optional).to.equal(false);
+        });
     });
 
     describe("Unicode parameter names (PEP 3131)", () => {
@@ -100,7 +112,7 @@ describe("parseParameters()", () => {
         it("should parse Unicode kwarg names", () => {
             const result = parseParameters(["_ñame: str = 'abc'"], [], "name");
             expect(result.kwargs).to.have.deep.members([
-                { var: "_ñame", default: "'abc'", type: "str" },
+                { var: "_ñame", default: "'abc'", type: "str", optional: false },
             ]);
         });
     });
@@ -399,9 +411,9 @@ describe("parseParameters()", () => {
             const result = parseParameters(parameterTokens, [], "name");
 
             expect(result.kwargs).to.have.deep.members([
-                { var: "param1", default: "'abc'", type: "str" },
-                { var: "param2", default: "1", type: "int" },
-                { var: "param3", default: "2", type: "int" },
+                { var: "param1", default: "'abc'", type: "str", optional: false },
+                { var: "param2", default: "1", type: "int", optional: true },
+                { var: "param3", default: "2", type: "int", optional: false },
             ]);
         });
 

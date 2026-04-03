@@ -1,4 +1,5 @@
 import { readFileSync, existsSync } from "fs";
+import * as os from "os";
 
 export function getTemplate(docstringFormat: string): string {
     const fileName = docstringFormat + ".mustache";
@@ -14,5 +15,9 @@ export function getTemplate(docstringFormat: string): string {
 
 // TODO: handle error case
 export function getCustomTemplate(templateFilePath: string): string {
-    return readFileSync(templateFilePath, "utf8");
+    const expanded = templateFilePath
+        .replace(/^~/, os.homedir())
+        .replace(/%([^%]+)%/g, (_, v: string) => process.env[v] ?? _)
+        .replace(/\$([A-Z_][A-Z0-9_]*)/gi, (_, v: string) => process.env[v] ?? _);
+    return readFileSync(expanded, "utf8");
 }

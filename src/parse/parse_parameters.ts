@@ -1,4 +1,5 @@
 import { guessType } from ".";
+import { hasTypeHint } from "./guess_type";
 import {
     Argument,
     Decorator,
@@ -84,6 +85,7 @@ function parseKeywordArguments(parameters: string[]): KeywordArgument[] {
             var: match[1],
             default: match[2],
             type: guessType(param),
+            optional: !hasTypeHint(param.trim()),
         });
     }
 

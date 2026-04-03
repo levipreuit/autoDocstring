@@ -27,6 +27,7 @@ export interface KeywordArgument {
     default: string;
     var: string;
     type: string;
+    optional?: boolean;
 }
 
 export interface Exception {
