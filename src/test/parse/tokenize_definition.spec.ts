@@ -189,4 +189,18 @@ describe("tokenizeDefinition()", () => {
         const result = tokenizeDefinition("def foo(x: int) -> Optional['MyClass']:");
         expect(result).to.have.ordered.members(["x:int", "-> Optional['MyClass']"]);
     });
+
+    it("should preserve spaces inside ternary/conditional default values (issue #286)", () => {
+        const functionDefinition =
+            'def func(name="John" if is_administrator else "Jamy"):';
+        const result = tokenizeDefinition(functionDefinition);
+        expect(result).to.have.ordered.members(['name="John" if is_administrator else "Jamy"']);
+    });
+
+    it("should preserve spaces in multi-word conditional default with type hint (issue #286)", () => {
+        const functionDefinition =
+            'def func(x: str = "yes" if flag else "no"):';
+        const result = tokenizeDefinition(functionDefinition);
+        expect(result).to.have.ordered.members(['x:str="yes" if flag else "no"']);
+    });
 });

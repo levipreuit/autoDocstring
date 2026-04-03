@@ -36,6 +36,13 @@ function tokenizeParameterString(parameterString: string): string[] {
     const parameters: string[] = [];
     let arg = "";
 
+    // pendingWS buffers depth-0 whitespace so spaces inside default-value
+    // expressions (e.g. ternary `x if c else y`) are preserved (issue #286).
+    let pendingWS = "";
+    let pastEquals = false;
+    let pastColon = false;
+    let justSawPipe = false; // discard space before '|'; case 9 supplies its own
+
     let position = parameterString.length - 1;
 
     while (position >= 0) {
@@ -59,6 +66,10 @@ function tokenizeParameterString(parameterString: string): string[] {
             } else {
                 stack.push(tripleQ);
             }
+            if (!(pastEquals || pastColon)) {
+                arg = pendingWS + arg;
+            }
+            pendingWS = "";
             arg = tripleQ + arg;
             position -= 3;
             continue;
@@ -67,8 +78,12 @@ function tokenizeParameterString(parameterString: string): string[] {
         switch (true) {
             // 1. Check for top level comma and push arg to array
             case char === "," && stack.length === 0:
-                parameters.unshift(arg);
+                parameters.unshift(arg.trimEnd());
                 arg = "";
+                pendingWS = "";
+                pastEquals = false;
+                pastColon = false;
+                justSawPipe = false;
                 position -= 1;
                 continue;
 
@@ -111,18 +126,43 @@ function tokenizeParameterString(parameterString: string): string[] {
                 stack.push(char);
                 break;
 
-            // 8. Disregard whitespace at top level of stack
+            // 8. Buffer depth-0 whitespace for later resolution (issue #286)
             case char === " " && stack.length === 0:
             case char === "\n" && stack.length === 0:
             case char === "\t" && stack.length === 0:
+                if (!justSawPipe) {
+                    pendingWS = char + pendingWS;
+                }
                 position -= 1;
                 continue;
 
+            // 8a. '=' at depth 0 — mark name/annotation side, discard buffered WS
+            case char === "=" && stack.length === 0:
+                pendingWS = "";
+                pastEquals = true;
+                break;
+
+            // 8b. ':' at depth 0 — mark annotation side, discard buffered WS
+            case char === ":" && stack.length === 0:
+                pendingWS = "";
+                pastColon = true;
+                break;
+
             // 9. Surround pipe character with whitespace
             case char === "|":
+                pendingWS = "";
+                justSawPipe = true;
                 char = ` ${char}`;
                 arg = ` ${arg}`;
                 break;
+        }
+
+        if (!(pastEquals || pastColon)) {
+            arg = pendingWS + arg;
+        }
+        pendingWS = "";
+        if (char !== " |") {
+            justSawPipe = false;
         }
 
         arg = char + arg;
@@ -130,7 +170,7 @@ function tokenizeParameterString(parameterString: string): string[] {
     }
 
     if (arg.length > 0) {
-        parameters.unshift(arg);
+        parameters.unshift(arg.trimEnd());
     }
 
     return parameters;
