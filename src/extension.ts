@@ -1,6 +1,6 @@
 import * as vs from "vscode";
 import { AutoDocstring } from "./generate_docstring";
-import { docstringIsClosed, validDocstringPrefix } from "./parse";
+import { docstringIsClosed, getDefinition, validDocstringPrefix } from "./parse";
 import { extensionRoot, generateDocstringCommand, extensionID } from "./constants";
 import { getStackTrace } from "./telemetry";
 import { logInfo, logError } from "./logger";
@@ -32,10 +32,14 @@ export function activate(context: vs.ExtensionContext): void {
                 language,
                 {
                     provideCompletionItems: (document: vs.TextDocument, position: vs.Position) => {
-                        const generateOnEnter = vs.workspace
-                            .getConfiguration(extensionID)
-                            .get<boolean>("generateDocstringOnEnter");
+                        const config = vs.workspace.getConfiguration(extensionID);
+                        const generateOnEnter = config.get<boolean>("generateDocstringOnEnter");
                         if (!generateOnEnter) return undefined;
+
+                        const onlyFirstLine = config.get<boolean>("onlyTriggerOnFirstLine");
+                        if (onlyFirstLine && !isOnFirstFunctionLine(document.getText(), position)) {
+                            return undefined;
+                        }
 
                         if (validEnterActivation(document, position)) {
                             return [new AutoDocstringCompletionItem(document, position)];
@@ -71,6 +75,17 @@ function validEnterActivation(document: vs.TextDocument, position: vs.Position):
         validDocstringPrefix(docString, position.line, position.character, quoteStyle) &&
         !docstringIsClosed(docString, position.line, position.character, quoteStyle)
     );
+}
+
+/**
+ * Returns true when the cursor line is the first line of the docstring body
+ * (i.e., the line immediately after the closing ':' of a def/class).
+ */
+function isOnFirstFunctionLine(document: string, position: vs.Position): boolean {
+    if (position.line === 0) return false;
+    const lines = document.split("\n");
+    const lineBefore = lines[position.line - 1].trimEnd();
+    return lineBefore.endsWith(":") && getDefinition(document, position.line) !== "";
 }
 
 /**

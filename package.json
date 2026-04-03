@@ -148,6 +148,11 @@
                     "type": "boolean",
                     "default": false,
                     "description": "Label positional-only and keyword-only parameters separately in the generated docstring"
+                },
+                "autoDocstring.onlyTriggerOnFirstLine": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Only trigger docstring generation when the cursor is on the first line after the function or class definition"
                 }
             }
         }
