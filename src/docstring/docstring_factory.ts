@@ -93,7 +93,7 @@ export class DocstringFactory {
     }
 
     private condenseTrailingNewLines(snippet: string): string {
-        return snippet.replace(/\n+$/g, "\n");
+        return snippet.replace(/(?:\r?\n){3,}$/g, "\n\n");
     }
 
     private commentText(snippet: string): string {

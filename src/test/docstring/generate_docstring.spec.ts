@@ -140,13 +140,22 @@ describe("DocstringFactory", () => {
             expect(result).to.equal('"""Thing\n\nHello\n\nAgain!"""');
         });
 
-        it("should condense trailing newlines to a single newline", () => {
+        it("should condense 3+ trailing newlines to two newlines", () => {
+            const template = "abc\n\nabc\n\n\n";
+            const factory = new DocstringFactory(template);
+
+            const result = factory.generateDocstring(defaultDocstringComponents);
+
+            expect(result).to.equal('"""abc\n\nabc\n\n"""');
+        });
+
+        it("should preserve two trailing newlines (D413 blank line before closing quotes)", () => {
             const template = "abc\n\nabc\n\n";
             const factory = new DocstringFactory(template);
 
             const result = factory.generateDocstring(defaultDocstringComponents);
 
-            expect(result).to.equal('"""abc\n\nabc\n"""');
+            expect(result).to.equal('"""abc\n\nabc\n\n"""');
         });
 
         context("when guessTypes is set to false", () => {
