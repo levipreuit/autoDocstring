@@ -1,9 +1,12 @@
 import {
     Argument,
+    ClassAttribute,
+    ClassEntry,
     Decorator,
     DocstringParts,
     Exception,
     KeywordArgument,
+    MethodEntry,
     Returns,
     Yields,
 } from "../docstring_parts";
@@ -20,6 +23,11 @@ export class TemplateData {
     public exceptions: Exception[];
     public returns: Returns;
     public yields: Yields;
+
+    public attributes: ClassAttribute[];
+    public methods: MethodEntry[];
+    public classes: ClassEntry[];
+    public functions: MethodEntry[];
 
     private includeName: boolean;
     private includeExtendedSummary: boolean;
@@ -54,6 +62,11 @@ export class TemplateData {
         }
         this.returns = docstringParts.returns;
         this.yields = docstringParts.yields;
+
+        this.attributes = docstringParts.classAttributes ?? [];
+        this.methods = docstringParts.classMethods ?? [];
+        this.classes = docstringParts.moduleClasses ?? [];
+        this.functions = docstringParts.moduleFunctions ?? [];
 
         this.includeName = includeName;
         this.includeExtendedSummary = includeExtendedSummary;
@@ -125,7 +138,27 @@ export class TemplateData {
         return this.yields != undefined;
     }
 
+    public attributesExist(): boolean {
+        return this.attributes.length > 0;
+    }
+
+    public methodsExist(): boolean {
+        return this.methods.length > 0;
+    }
+
+    public classesExist(): boolean {
+        return this.classes.length > 0;
+    }
+
+    public functionsExist(): boolean {
+        return this.functions.length > 0;
+    }
+
     private removeTypes(): void {
+        for (const attr of this.attributes) {
+            attr.type = undefined;
+        }
+
         for (const arg of this.args) {
             arg.type = undefined;
         }
@@ -160,6 +193,12 @@ export class TemplateData {
     }
 
     private addDefaultTypePlaceholders(placeholder: string): void {
+        for (const attr of this.attributes) {
+            if (attr.type === undefined) {
+                attr.type = placeholder;
+            }
+        }
+
         for (const arg of this.args) {
             if (arg.type === undefined) {
                 arg.type = placeholder;

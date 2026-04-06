@@ -9,3 +9,5 @@ export { parse } from "./parse";
 export { parseParameters } from "./parse_parameters";
 export { tokenizeDefinition } from "./tokenize_definition";
 export { getDefaultIndentation } from "./utilities";
+export { parseClass } from "./parse_class";
+export { parseModule } from "./parse_module";

@@ -22,7 +22,7 @@ function getTypeFromTypeHint(parameter: string): string {
     return type.replace(/^['"]|['"]$/g, "") || undefined;
 }
 
-function splitTypeAndDefault(typeSection: string): [string, string | undefined] {
+export function splitTypeAndDefault(typeSection: string): [string, string | undefined] {
     let depth = 0;
     for (let i = 0; i < typeSection.length; i++) {
         const ch = typeSection[i];

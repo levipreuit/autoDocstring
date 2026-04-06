@@ -65,7 +65,11 @@ export class AutoDocstring {
             this.editor.options.tabSize as number,
         );
         logDebug(`Default indentation: "${defaultIndentation}"`);
-        const indentation = getDocstringIndentation(document, position.line, defaultIndentation);
+        // Module-level docstrings must be at column 0 — skip the def/class search
+        const indentation =
+            docstringParts.contextType === "module"
+                ? ""
+                : getDocstringIndentation(document, position.line, defaultIndentation);
         logDebug(`Indentation: "${indentation}"`);
         const docstring = docstringFactory.generateDocstring(docstringParts, indentation);
 

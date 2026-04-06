@@ -38,3 +38,21 @@
 :yield: {{descriptionPlaceholder}}
 :rtype: {{typePlaceholder}}
 {{/yields}}
+{{#attributes}}
+:ivar {{var}}: {{descriptionPlaceholder}}
+:vartype {{var}}: {{typePlaceholder}}
+{{/attributes}}
+{{#classesExist}}
+
+Classes:
+{{#classes}}
+    {{name}}: {{descriptionPlaceholder}}
+{{/classes}}
+{{/classesExist}}
+{{#functionsExist}}
+
+Functions:
+{{#functions}}
+    {{name}}: {{descriptionPlaceholder}}
+{{/functions}}
+{{/functionsExist}}

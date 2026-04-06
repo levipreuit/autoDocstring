@@ -1,5 +1,22 @@
 import dedent from "ts-dedent";
 
+export type ContextType = "function" | "class" | "module";
+export type ClassType = "plain" | "dataclass" | "attrs" | "pydantic";
+
+export interface ClassAttribute {
+    var: string;
+    type?: string;
+    default?: string;
+}
+
+export interface MethodEntry {
+    name: string;
+}
+
+export interface ClassEntry {
+    name: string;
+}
+
 export interface DocstringParts {
     name: string;
     decorators: Decorator[];
@@ -12,6 +29,12 @@ export interface DocstringParts {
     exceptions: Exception[];
     returns: Returns;
     yields: Yields;
+    contextType?: ContextType;
+    classType?: ClassType;
+    classAttributes?: ClassAttribute[];
+    classMethods?: MethodEntry[];
+    moduleClasses?: ClassEntry[];
+    moduleFunctions?: MethodEntry[];
 }
 
 export interface Decorator {

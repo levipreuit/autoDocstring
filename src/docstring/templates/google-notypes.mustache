@@ -24,6 +24,27 @@ Args:
     **{{var}}: {{descriptionPlaceholder}}
 {{/doubleStarKwargs}}
 {{/parametersExist}}
+{{#attributesExist}}
+
+Attributes:
+{{#attributes}}
+    {{var}}: {{descriptionPlaceholder}}
+{{/attributes}}
+{{/attributesExist}}
+{{#classesExist}}
+
+Classes:
+{{#classes}}
+    {{name}}: {{descriptionPlaceholder}}
+{{/classes}}
+{{/classesExist}}
+{{#functionsExist}}
+
+Functions:
+{{#functions}}
+    {{name}}: {{descriptionPlaceholder}}
+{{/functions}}
+{{/functionsExist}}
 {{#returnsExist}}
 
 Returns:

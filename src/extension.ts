@@ -79,13 +79,28 @@ function validEnterActivation(document: vs.TextDocument, position: vs.Position):
 
 /**
  * Returns true when the cursor line is the first line of the docstring body
- * (i.e., the line immediately after the closing ':' of a def/class).
+ * (i.e., the line immediately after the closing ':' of a def/class),
+ * OR when the cursor is in the module preamble (before any def/class).
  */
 function isOnFirstFunctionLine(document: string, position: vs.Position): boolean {
+    if (isModuleContext(document, position.line)) return true;
     if (position.line === 0) return false;
     const lines = document.split("\n");
     const lineBefore = lines[position.line - 1].trimEnd();
     return lineBefore.endsWith(":") && getDefinition(document, position.line) !== "";
+}
+
+/**
+ * Returns true when the cursor is in the module preamble — before the first
+ * top-level def or class in the file (e.g. after a shebang or encoding comment).
+ */
+function isModuleContext(document: string, positionLine: number): boolean {
+    if (getDefinition(document, positionLine) !== "") return false;
+    const lines = document.split("\n");
+    const firstDefLine = lines.findIndex((l) =>
+        /^(?:async\s+)?def\s|^class\s/.test(l),
+    );
+    return firstDefLine === -1 || positionLine <= firstDefLine;
 }
 
 /**
