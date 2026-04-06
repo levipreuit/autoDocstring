@@ -1,7 +1,7 @@
 [![Installs](https://vsmarketplacebadges.dev/installs-short/njpwerner.autodocstring.svg)](https://marketplace.visualstudio.com/items?itemName=njpwerner.autodocstring)
 [![Rating](https://vsmarketplacebadges.dev/rating-short/njpwerner.autodocstring.svg)](https://marketplace.visualstudio.com/items?itemName=njpwerner.autodocstring&ssr=false#review-details)
-[![Build Status](https://github.com/NilsJPWerner/autoDocstring/actions/workflows/test_and_publish.yml/badge.svg)](https://github.com/NilsJPWerner/autoDocstring/actions/workflows/test_and_publish.yml)
-[![Github Sponsorship](https://img.shields.io/badge/sponsor-5A5A5A?style=flat&logo=GitHub-Sponsors)](https://github.com/sponsors/NilsJPWerner)
+[![Build Status](https://github.com/levipreuit/autoDocstring/actions/workflows/test_and_publish.yml/badge.svg)](https://github.com/levipreuit/autoDocstring/actions/workflows/test_and_publish.yml)
+[![Github Sponsorship](https://img.shields.io/badge/sponsor-5A5A5A?style=flat&logo=GitHub-Sponsors)](https://github.com/sponsors/levipreuit)
 
 # autoDocstring: VSCode Python Docstring Generator
 
@@ -126,13 +126,13 @@ Check the [CHANGELOG.md](CHANGELOG.md) for any version changes.
 
 ## Reporting issues
 
-Report any issues on the github [issues](https://github.com/NilsJPWerner/autoDocstring/issues) page. Follow the template and add as much information as possible.
+Report any issues on the github [issues](https://github.com/levipreuit/autoDocstring/issues) page. Follow the template and add as much information as possible.
 
 ## Contributing
 
-The source code for this extension is hosted on [GitHub](https://github.com/NilsJPWerner/autoDocstring). Contributions, pull requests, suggestions, and bug reports are greatly appreciated.
+The source code for this extension is hosted on [GitHub](https://github.com/levipreuit/autoDocstring). Contributions, pull requests, suggestions, and bug reports are greatly appreciated.
 
--   Post any issues and suggestions to the github [issues page](https://github.com/NilsJPWerner/autoDocstring/issues). Add the `feature request` tag to any feature requests or suggestions.
+-   Post any issues and suggestions to the github [issues page](https://github.com/levipreuit/autoDocstring/issues). Add the `feature request` tag to any feature requests or suggestions.
 -   To contribute, fork the project and then create a pull request back to master. Please update the README if you make any noticeable feature changes.
 -   There is no official contribution guide or code of conduct yet, but please follow the standard open source norms and be respectful in any comments you make.
 

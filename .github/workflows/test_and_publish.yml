@@ -12,26 +12,26 @@ jobs:
         strategy:
             matrix:
                 os: [ubuntu-latest, macos-latest, windows-latest]
-                node: [18]
+                node-version: [24]
         steps:
-            - uses: actions/checkout@v2
-            - uses: actions/setup-node@v2
+            - uses: actions/checkout@v6
+            - uses: actions/setup-node@v6
               with:
                   node-version: "${{ matrix.node-version }}"
                   cache: "npm"
-            - run: npm install
+            - run: npm ci
             - run: npm run vscode:prepublish
             - run: npm run unit_test
 
     integration_tests:
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v2
-            - uses: actions/setup-node@v2
+            - uses: actions/checkout@v6
+            - uses: actions/setup-node@v6
               with:
-                  node-version: 18
+                  node-version: 24
                   cache: "npm"
-            - run: npm install
+            - run: npm ci
             - run: npm run prepare_integration_tests
             - uses: GabrielBB/xvfb-action@v1
               with:
@@ -44,10 +44,10 @@ jobs:
         if: startsWith(github.event.ref, 'refs/tags/v')
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v2
-            - uses: actions/setup-node@v2
+            - uses: actions/checkout@v6
+            - uses: actions/setup-node@v6
               with:
-                  node-version: 18
+                  node-version: 24
                   cache: "npm"
             - run: npm ci
             - name: GitHub Release
@@ -56,7 +56,7 @@ jobs:
                   generate_release_notes: true
                   body: |
                       # Summary
-                      See [changelog](https://github.com/NilsJPWerner/autoDocstring/blob/master/CHANGELOG.md)
+                      See [changelog](https://github.com/levipreuit/autoDocstring/blob/master/CHANGELOG.md)
                   name: ${{ github.ref_name }}
                   fail_on_unmatched_files: true
             - name: Publish to Visual Studio Marketplace

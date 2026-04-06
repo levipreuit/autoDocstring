@@ -1,11 +1,31 @@
 # Change Log
 
-## Unreleased
+## [0.7.0](https://github.com/NilsJPWerner/autoDocstring/tree/v0.7.0) - 2026-04-10
 
 -   Added doxygen format support ([#120](https://github.com/NilsJPWerner/autoDocstring/issues/120)) (@daluar @PhilipNelson5)
 -   Disable HTML-escaping behavior globally ([#235](https://github.com/NilsJPWerner/autoDocstring/issues/235)) (@PhilipNelson5)
+-   Added class and module docstring generation
+-   Added `*args` and `**kwargs` type annotation documentation ([#246](https://github.com/NilsJPWerner/autoDocstring/issues/246))
+-   Added positional-only and keyword-only parameter labels per PEP 570 ([#262](https://github.com/NilsJPWerner/autoDocstring/issues/262))
+-   Added `onlyTriggerOnFirstLine` setting ([#191](https://github.com/NilsJPWerner/autoDocstring/issues/191))
+-   Added tilde and environment variable expansion in `customTemplatePath` ([#301](https://github.com/NilsJPWerner/autoDocstring/issues/301))
+-   Added PEP 695 generic function type parameter syntax support
+-   Fixed bug: `generateDocstringOnEnter` setting not honored ([#311](https://github.com/NilsJPWerner/autoDocstring/issues/311))
+-   Fixed bug: Unicode parameter names not parsed correctly per PEP 3131 ([#308](https://github.com/NilsJPWerner/autoDocstring/issues/308))
+-   Fixed bug: Triple-quoted and backslash-escaped quote defaults ([#305](https://github.com/NilsJPWerner/autoDocstring/issues/305))
+-   Fixed bug: Spaces stripped from ternary/conditional default values ([#286](https://github.com/NilsJPWerner/autoDocstring/issues/286))
+-   Fixed bug: Tuple and starred return types not captured ([#306](https://github.com/NilsJPWerner/autoDocstring/issues/306))
+-   Fixed bug: `Annotated[T, ...]` type truncated at first nested bracket ([#293](https://github.com/NilsJPWerner/autoDocstring/issues/293))
+-   Fixed bug: Multi-line strings in function body cause false parse matches ([#305](https://github.com/NilsJPWerner/autoDocstring/issues/305)) ([#287](https://github.com/NilsJPWerner/autoDocstring/issues/287))
+-   Fixed bug: `NoReturn` and `Never` annotations incorrectly generate a Returns section
+-   Fixed bug: `AsyncGenerator` and `AsyncIterator` return types treated as returns rather than yields
+-   Fixed bug: Blank line before closing `"""` not preserved for D413 compliance ([#284](https://github.com/NilsJPWerner/autoDocstring/issues/284))
+-   Fixed bug: Trailing whitespace on closing `"""` line ([#162](https://github.com/NilsJPWerner/autoDocstring/issues/162))
+-   Fixed bug: Sphinx templates using `:return:` instead of `:returns:` ([#261](https://github.com/NilsJPWerner/autoDocstring/issues/261))
+-   Fixed bug: Typed kwargs incorrectly labeled `(optional)` ([#228](https://github.com/NilsJPWerner/autoDocstring/issues/228))
+-   Updated JavaScript dependencies (TypeScript 5, ESLint v9, mocha v11)
 
-[All Changes](https://github.com/NilsJPWerner/autoDocstring/compare/v0.6.1...master)
+[All Changes](https://github.com/NilsJPWerner/autoDocstring/compare/v0.6.1...v0.7.0)
 
 ## [0.6.1](https://github.com/NilsJPWerner/autoDocstring/tree/v0.6.1) - 2022-02-15
 

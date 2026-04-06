@@ -1,9 +1,9 @@
 {
     "name": "autodocstring",
-    "displayName": "autoDocstring - Python Docstring Generator",
+    "displayName": "autoDocstring - Python Docstring Generator (Levi Preuit)",
     "description": "Generates python docstrings automatically",
-    "version": "0.6.1",
-    "publisher": "njpwerner",
+    "version": "0.7.0",
+    "publisher": "levipreuit",
     "license": "SEE LICENSE IN LICENSE",
     "icon": "images/icon.png",
     "extensionKind": [
@@ -11,10 +11,10 @@
     ],
     "repository": {
         "type": "git",
-        "url": "https://github.com/NilsJPWerner/autoDocstring"
+        "url": "https://github.com/levipreuit/autoDocstring"
     },
     "bugs": {
-        "url": "https://github.com/NilsJPWerner/autoDocstring/issues"
+        "url": "https://github.com/levipreuit/autoDocstring/issues"
     },
     "categories": [
         "Snippets",
@@ -178,17 +178,17 @@
         "@eslint/js": "9.39.0",
         "@istanbuljs/nyc-config-typescript": "1.0.2",
         "@types/chai": "5.2.3",
-        "@types/glob": "^7.2.0",
+        "@types/glob": "7.2.0",
         "@types/mocha": "10.0.10",
-        "@types/mustache": "^4.1.2",
+        "@types/mustache": "4.2.0",
         "@types/node": "20.19.39",
-        "@types/vscode": "^1.53.0",
+        "@types/vscode": "1.64.0",
         "@typescript-eslint/eslint-plugin": "8.58.0",
         "@typescript-eslint/parser": "8.58.0",
         "@vscode/test-electron": "2.5.2",
-        "@vscode/vsce": "^3.0.0",
+        "@vscode/vsce": "3.7.1",
         "chai": "6.2.2",
-        "copyfiles": "^2.4.1",
+        "copyfiles": "2.4.1",
         "eslint": "9.39.0",
         "eslint-config-prettier": "10.1.5",
         "eslint-plugin-import": "2.32.0",
@@ -200,7 +200,7 @@
         "typescript": "5.9.3"
     },
     "dependencies": {
-        "mustache": "^4.2.0",
-        "ts-dedent": "^2.2.0"
+        "mustache": "4.2.0",
+        "ts-dedent": "2.2.0"
     }
 }
