@@ -253,4 +253,54 @@ describe("parseClass()", () => {
             expect(result.kwargs).to.eql([]);
         });
     });
+
+    describe("findClassLine edge cases", () => {
+        it("should produce no decorators when positionLine is 0 (nothing above cursor)", () => {
+            const document = "class Foo:\n    \"\"\"";
+            const result = parseClass("class Foo:", document, 0);
+            expect(result.decorators).to.eql([]);
+        });
+    });
+
+    describe("pydantic Field() first positional arg", () => {
+        it("should extract a literal default from Field('value')", () => {
+            const document = [
+                "class Model(BaseModel):",
+                '    """',
+                "    email: str = Field('admin@example.com')",
+            ].join("\n");
+            const result = parseClass("class Model(BaseModel):", document, 1);
+            expect(result.kwargs.map((k) => k.var)).to.include("email");
+            const emailKwarg = result.kwargs.find((k) => k.var === "email");
+            expect(emailKwarg?.default).to.equal("'admin@example.com'");
+        });
+    });
+
+    describe("parseClassMethods decorator handling", () => {
+        it("should include methods with non-validator decorators", () => {
+            const { document, positionLine } = doc([
+                "class Foo:",
+                '    """',
+                "    @property",
+                "    def name(self): return self._name",
+            ]);
+            const result = parseClass("class Foo:", document, positionLine);
+            expect(result.classMethods.map((m) => m.name)).to.include("name");
+        });
+
+        it("should exclude pydantic validator methods", () => {
+            const document = [
+                "class Model(BaseModel):",
+                '    """',
+                "    name: str",
+                "    @validator('name')",
+                "    def validate_name(cls, v): return v",
+                "    def public_method(self): pass",
+            ].join("\n");
+            const result = parseClass("class Model(BaseModel):", document, 1);
+            const names = result.classMethods.map((m) => m.name);
+            expect(names).to.not.include("validate_name");
+            expect(names).to.include("public_method");
+        });
+    });
 });

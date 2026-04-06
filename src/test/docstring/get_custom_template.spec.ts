@@ -41,5 +41,19 @@ describe("getCustomTemplate()", () => {
             expect(result).to.contain("Custom Docstring Template");
             delete process.env.TEST_TEMPLATE_DIR2;
         });
+
+        it("should fall back to the original $VAR token when the variable is not set", () => {
+            delete process.env.AUTODOC_NONEXISTENT_VAR;
+            expect(() =>
+                getCustomTemplate("$AUTODOC_NONEXISTENT_VAR/no/such/file.mustache"),
+            ).to.throw();
+        });
+
+        it("should fall back to the original %VAR% token when the variable is not set", () => {
+            delete process.env.AUTODOC_NONEXISTENT_VAR;
+            expect(() =>
+                getCustomTemplate("%AUTODOC_NONEXISTENT_VAR%/no/such/file.mustache"),
+            ).to.throw();
+        });
     });
 });
