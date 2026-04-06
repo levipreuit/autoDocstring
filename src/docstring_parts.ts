@@ -43,13 +43,13 @@ export interface Decorator {
 
 export interface Argument {
     var: string;
-    type: string;
+    type?: string;
 }
 
 export interface KeywordArgument {
     default: string;
     var: string;
-    type: string;
+    type?: string;
     optional?: boolean;
 }
 
@@ -58,11 +58,11 @@ export interface Exception {
 }
 
 export interface Returns {
-    type: string;
+    type?: string;
 }
 
 export interface Yields {
-    type: string;
+    type?: string;
 }
 
 export function docstringPartsToString(docstringParts: DocstringParts): string {
